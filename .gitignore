@@ -1,6 +1,12 @@
 # Compiled class file
 *.class
 
+<<<<<<< HEAD
+=======
+# Log file
+*.log
+
+>>>>>>> cf8552ec41a0a744621fcbb61bb0322b94ac8493
 # BlueJ files
 *.ctxt
 
@@ -15,6 +21,7 @@
 *.zip
 *.tar.gz
 *.rar
+<<<<<<< HEAD
 *.svn
 
 # Maven 빌드 디렉터리 제외
@@ -43,3 +50,9 @@ src/main/webapp/WEB-INF/files/deploy/
 /src/main/webapp/WEB-INF/classes/
 
 /web/WEB-INF/
+=======
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+replay_pid*
+>>>>>>> cf8552ec41a0a744621fcbb61bb0322b94ac8493
