@@ -1,0 +1,1961 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE sqlMap
+	PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN"
+	"http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="COMMON">
+	<typeAlias alias="CommonBean" type="com.ghayoun.works.domain.CommonBean" />
+	
+	<select id="deptList" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT * FROM(
+		
+		SELECT TTT.* FROM(
+		
+			select 
+				dept_cd
+				,dept_nm
+				,sort
+				
+				,(select count(1) from ws_user where del_yn='N' and user_cd not in ('00','SYSTEM') and dept_cd = t1.dept_cd) as user_cnt 
+			from ws_dept t1
+			where 1=1
+			and del_yn='N'
+			<isNotEmpty property="dept_nm">
+			AND dept_nm = #dept_nm#
+			</isNotEmpty>
+		)TTT
+		<!-- order by sort -->
+		order by dept_nm
+		
+		) TTTT
+		
+	</select>
+	
+	<select id="deptListTotal" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT 
+				b.dept_nm
+				,c.duty_nm
+				,d.group_nm
+				,d.group_cd
+				,a.user_nm
+				,a.user_id
+				,a.user_cd
+				,a.approval_auth_yn
+				,a.user_hp
+				,d.ft_fb_word
+				,d.fb_cmd
+				,(SELECT count(1) FROM WS_GROUP_AGENT tb1, ws_custom_code tb2 where tb1.agent_name  = tb2.c_cd and tb1.group_cd = A.group_cd AND tb2.del_yn = 'N' ) AS serverCnt_group
+				,(select count(1) from ws_user_agent where user_cd = A.user_cd and del_yn = 'N' ) as serverCnt_personal
+				,a.allow_user_ip
+		FROM  ws_user A
+			, WS_DEPT B
+			, WS_DUTY C 
+			, WS_GROUP D 
+		WHERE 1=1
+		AND a.dept_cd = b.dept_cd
+		AND a.duty_cd = c.duty_cd
+		AND a.group_cd = d.group_cd(+)
+		<isNotEmpty property="dept_cd">
+			AND b.dept_cd = #dept_cd#
+		</isNotEmpty>
+		<isNotEmpty property="group_cd">
+			AND d.group_cd = #group_cd#
+		</isNotEmpty>
+		
+	</select>
+	
+	<select id="dutyList" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT * FROM(
+		
+		SELECT TTT.* FROM(
+			
+			select 
+				duty_cd
+				,duty_nm
+				,sort
+			from ws_duty
+			where 1=1
+			and del_yn='N'
+		
+		)TTT
+		<!-- order by sort -->
+		order by duty_nm
+		
+		) TTTT
+	</select>
+	
+	<select id="groupList" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT * FROM(
+			SELECT TTT.* FROM(
+				select 
+					 t1.group_cd
+					,t1.group_nm
+					,t1.group_desc
+					,t1.ft_fb_word
+					,t1.fb_cmd
+					,t1.sort
+					,(select count(1) from ws_user where del_yn='N' and user_cd not in ('00','SYSTEM') and group_cd = t1.group_cd) as userCnt
+<!-- 서버관리 사용유무 체크 추가		,(select count(1) from ws_group_agent where group_cd = t1.group_cd and del_yn = 'N' ) as serverCnt -->
+					,(select count(1) from ws_group_agent t3 join ws_custom_code t4 ON t3.agent_name  = t4.c_cd where t3.group_cd = t1.group_cd and t4.del_yn = 'N' and t3.del_yn='N'  and t4.use_yn = 'Y' ) as serverCnt
+					,t2.dir_nm
+					,t1.ipl_sms_yn
+					,t1.remote_remove_yn
+					,t1.error_sms_yn
+				from ws_group t1
+				left outer join (SELECT group_cd, listagg(dir_nm, ', ') WITHIN GROUP (ORDER BY group_cd) AS dir_nm FROM ws_dir_group GROUP BY group_cd) t2 ON t2.group_cd = t1.group_cd
+				where 1=1
+				and t1.del_yn='N'
+				
+				union all 
+				
+				select 'N/A','N/A','N/A',' ',' ',0
+				,(select count(1) from ws_user where group_cd is null and del_yn = 'N') as userCnt
+				,(select count(1) from ws_custom_code t1 left join ws_group_agent t2 on t2.agent_name = t1.c_cd where t2.group_cd is null and t1.c_gb = 'CMD_NODE' and t1.use_yn = 'Y' and t1.del_yn = 'N' and t2.del_yn='N') as serverCnt
+				,null,'n',' ',' '
+				
+				from dual
+				
+			)TTT
+			<!-- order by sort -->
+			order by group_nm
+		) TTTT
+		
+	</select>
+	
+	<select id="serverInfoList" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT * FROM(
+			SELECT t1.C_CD
+				  ,t1.C_NM
+				  ,t1.c_etc_1 
+				  ,t1.c_etc_2 
+				  ,t1.c_etc_3 
+				  ,t1.c_etc_4 
+				  ,t1.c_etc_6
+				  ,t1.c_etc_7
+				  ,t2.system_gb_nm 
+					FROM WS_CUSTOM_CODE t1 
+					left outer join ws_system_gb t2 on t2.system_gb_id  = t1.c_etc_5  
+					WHERE 1=1
+					AND t1.C_GB = 'CMD_NODE' 
+					AND t1.DEL_YN = 'N'
+					AND t1.USE_YN = 'Y' 
+					and t1.c_cd not in (
+									SELECT 
+										  b.C_CD 
+										  
+									FROM WS_GROUP_AGENT a
+									    ,WS_CUSTOM_CODE b
+									    left outer join wsv_user u on u.user_cd = b.c_user_cd
+										left outer join wsv_user u1 on u1.user_cd = b.c_user_cd_1
+										left outer join wsv_user u2 on u2.user_cd = b.c_user_cd_2
+										left outer join wsv_user u3 on u3.user_cd = b.c_user_cd_3
+									WHERE 1=1
+									AND a.AGENT_NAME = b.C_CD
+									AND a.del_yn = 'N'
+									AND (a.GROUP_CD = #s_group_cd# or a.GROUP_CD = #group_cd#))
+					<isNotEmpty property="s_value2">
+						<isEqual prepend="and" property="s_combo2" compareValue="c_cd">
+							t1.c_cd like '%'||#s_value2#||'%'
+							<isNotEmpty property="s_value2_1">
+							escape #s_value2_1#
+							</isNotEmpty>
+						</isEqual>
+						<isEqual prepend="and" property="s_combo2" compareValue="c_nm">
+							t1.c_nm like '%'||#s_value2#||'%'
+						</isEqual>
+					</isNotEmpty>
+		order by C_CD
+		) TTTT
+	</select>
+	
+	<select id="serverInfoList_user" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT * FROM(
+			SELECT t1.C_CD
+				  ,t1.C_NM
+				  ,t1.c_etc_1 
+				  ,t1.c_etc_2 
+				  ,t1.c_etc_3 
+				  ,t1.c_etc_4 
+				  ,t1.c_etc_6
+				  ,t1.c_etc_7
+				  ,t2.system_gb_nm 
+					FROM WS_CUSTOM_CODE t1 
+					left outer join ws_system_gb t2 on t2.system_gb_id  = t1.c_etc_5  
+					WHERE 1=1
+					AND t1.C_GB = 'CMD_NODE' 
+					AND t1.DEL_YN = 'N'
+					AND t1.USE_YN = 'Y' 
+					and t1.c_cd not in (
+										SELECT 
+											  b.C_CD 
+											  
+										FROM WS_user_AGENT a
+										    ,WS_CUSTOM_CODE b
+										    left outer join wsv_user u on u.user_cd = b.c_user_cd
+											left outer join wsv_user u1 on u1.user_cd = b.c_user_cd_1
+											left outer join wsv_user u2 on u2.user_cd = b.c_user_cd_2
+											left outer join wsv_user u3 on u3.user_cd = b.c_user_cd_3
+										WHERE 1=1
+										AND   a.AGENT_NAME = b.C_CD
+										AND   a.del_yn = 'N'
+										AND   a.USER_CD = #user_cd#
+									   )
+					<isNotEmpty property="s_value2">
+						<isEqual prepend="and" property="s_combo2" compareValue="c_cd">
+							t1.c_cd like '%'||#s_value2#||'%'
+							<isNotEmpty property="s_value2_1">
+							escape #s_value2_1#
+							</isNotEmpty>
+						</isEqual>
+						<isEqual prepend="and" property="s_combo2" compareValue="c_nm">
+							t1.c_nm like '%'||#s_value2#||'%'
+						</isEqual>
+					</isNotEmpty>
+		order by C_CD
+		) TTTT
+	</select>
+	
+	<select id="groupServerList" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT * FROM(
+			SELECT a.GROUP_CD 
+				  ,b.C_CD 
+				  ,b.C_NM 
+				  ,b.C_ETC_1 
+				  ,b.C_ETC_2
+				  ,b.C_ETC_3
+				  ,b.C_ETC_4
+				  ,b.C_ETC_5
+				  ,b.C_ETC_6
+				  ,b.C_ETC_7
+				  ,b.C_ETC_9
+				  ,(SELECT count(1) FROM WS_GROUP_AGENT_OWNER WHERE AGENT_NAME = b.c_cd AND GROUP_CD = a.GROUP_CD) as accountCnt
+				  ,u.user_cd as c_user_cd
+				  ,u.user_nm as c_user_nm
+				  ,u.dept_nm as dept_nm
+				  ,u.duty_nm as duty_nm
+					
+				  ,u1.user_cd as c_user_cd_1
+				  ,u1.user_nm as c_user_nm_1
+				  ,u1.dept_nm as dept_nm_1
+				  ,u1.duty_nm as duty_nm_1
+					
+				  ,u2.user_cd as c_user_cd_2
+				  ,u2.user_nm as c_user_nm_2
+				  ,u2.dept_nm as dept_nm_2
+				  ,u2.duty_nm as duty_nm_2
+					
+				  ,u3.user_cd as c_user_cd_3
+			      ,u3.user_nm as c_user_nm_3
+				  ,u3.dept_nm as dept_nm_3
+				  ,u3.duty_nm as duty_nm_3
+				  ,t1.system_gb_nm as system_gb_nm
+			FROM WS_GROUP_AGENT a
+			    ,WS_CUSTOM_CODE b
+			    left outer join wsv_user u on u.user_cd = b.c_user_cd
+				left outer join wsv_user u1 on u1.user_cd = b.c_user_cd_1
+				left outer join wsv_user u2 on u2.user_cd = b.c_user_cd_2
+				left outer join wsv_user u3 on u3.user_cd = b.c_user_cd_3
+				left outer join ws_system_gb t1 on t1.system_gb_id  = b.c_etc_5  
+			WHERE 1=1
+			AND   a.AGENT_NAME = b.C_CD
+			AND   a.del_yn = 'N'
+			AND   b.del_yn = 'N'
+			AND   b.use_yn = 'Y'
+			AND   (a.GROUP_CD = #s_group_cd# or a.GROUP_CD = #group_cd#)
+			<isNotEmpty property="s_value">
+				<isEqual prepend="and" property="s_combo" compareValue="c_cd">
+					b.c_cd like '%'||#s_value#||'%'
+					<isNotEmpty property="s_value_1">
+					escape #s_value_1#
+					</isNotEmpty>
+				</isEqual>
+				<isEqual prepend="and" property="s_combo" compareValue="c_nm">
+					b.c_nm like '%'||#s_value#||'%'
+				</isEqual>
+			</isNotEmpty>
+			
+			<!-- <isNotEmpty property="s_group_cd">
+			and	  a.GROUP_CD = #s_group_cd#
+			</isNotEmpty>
+			<isNotEmpty property="group_cd">
+			and	  a.GROUP_CD = #group_cd#
+			</isNotEmpty> -->
+		order by b.C_CD
+		) TTTT
+	</select>
+	
+	<select id="groupServerList_na" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT 
+			t2.group_cd
+			,t1.C_CD 
+			,t1.C_NM 
+			,t1.C_ETC_1 
+			,t1.C_ETC_2
+			,t1.C_ETC_3
+			,t1.C_ETC_4
+			,t1.C_ETC_5
+			,t1.C_ETC_6
+			,t1.C_ETC_7
+			,t1.C_ETC_9
+			,(SELECT count(1) FROM WS_GROUP_AGENT_OWNER WHERE AGENT_NAME = t1.c_cd AND GROUP_CD = t2.GROUP_CD) as accountCnt
+			,u.user_cd as c_user_cd
+			,u.user_nm as c_user_nm
+			,u.dept_nm as dept_nm
+			,u.duty_nm as duty_nm
+			
+			,u1.user_cd as c_user_cd_1
+			,u1.user_nm as c_user_nm_1
+			,u1.dept_nm as dept_nm_1
+			,u1.duty_nm as duty_nm_1
+				
+			,u2.user_cd as c_user_cd_2
+			,u2.user_nm as c_user_nm_2
+			,u2.dept_nm as dept_nm_2
+			,u2.duty_nm as duty_nm_2
+			
+			,u3.user_cd as c_user_cd_3
+		    ,u3.user_nm as c_user_nm_3
+			,u3.dept_nm as dept_nm_3
+			,u3.duty_nm as duty_nm_3
+			,t3.system_gb_nm as system_gb_nm
+			  
+		from ws_custom_code t1
+		left outer join ws_group_agent t2 on t2.agent_name = t1.c_cd 
+		left outer join wsv_user u on u.user_cd = t1.c_user_cd
+		left outer join wsv_user u1 on u1.user_cd = t1.c_user_cd_1
+		left outer join wsv_user u2 on u2.user_cd = t1.c_user_cd_2
+		left outer join wsv_user u3 on u3.user_cd = t1.c_user_cd_3
+		left outer join ws_system_gb t3 on t3.system_gb_id  = t1.c_etc_5
+		where 1=1  
+
+		<isNotEmpty property="is_null">
+			<isEqual prepend="and" property="is_null" compareValue="Y">
+				t1.c_gb = 'CMD_NODE' and t2.group_cd is NULL and t1.use_yn = 'Y'
+			</isEqual>
+			<isEqual prepend="and" property="is_null" compareValue="N">
+				t1.c_gb = 'CMD_NODE' and t2.group_cd is not NULL and t1.use_yn = 'Y'
+			</isEqual>
+		</isNotEmpty>
+		
+		<isNotEmpty property="s_value">
+			<isEqual prepend="and" property="s_combo" compareValue="c_cd">
+				t1.c_cd like '%'||#s_value#||'%'
+			</isEqual>
+			<isEqual prepend="and" property="s_combo" compareValue="c_nm">
+				t1.c_nm like '%'||#s_value#||'%'
+			</isEqual>
+		</isNotEmpty>
+		
+		<isNotEmpty property="s_value2">
+			<isEqual prepend="and" property="s_combo2" compareValue="c_cd">
+				t1.c_cd like '%'||#s_value2#||'%'
+			</isEqual>
+			<isEqual prepend="and" property="s_combo2" compareValue="c_nm">
+				t1.c_nm like '%'||#s_value2#||'%'
+			</isEqual>
+		</isNotEmpty>
+	</select>
+	
+	<select id="userServerList" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT a.USER_CD 
+			  ,b.C_CD 
+			  ,b.C_NM 
+			  ,b.C_ETC_1 
+			  ,b.C_ETC_2
+			  ,b.C_ETC_3
+			  ,b.C_ETC_4
+			  ,b.C_ETC_5
+			  ,b.C_ETC_6
+			  ,b.C_ETC_7
+			  ,b.C_ETC_9
+			  ,(SELECT count(1) FROM WS_USER_AGENT_OWNER WHERE AGENT_NAME = b.c_cd AND USER_CD = a.USER_CD) as accountCnt
+			  ,u.user_cd as c_user_cd
+			  ,u.user_nm as c_user_nm
+			  ,u.dept_nm as dept_nm
+			  ,u.duty_nm as duty_nm
+				
+			  ,u1.user_cd as c_user_cd_1
+			  ,u1.user_nm as c_user_nm_1
+			  ,u1.dept_nm as dept_nm_1
+			  ,u1.duty_nm as duty_nm_1
+				
+			  ,u2.user_cd as c_user_cd_2
+			  ,u2.user_nm as c_user_nm_2
+			  ,u2.dept_nm as dept_nm_2
+			  ,u2.duty_nm as duty_nm_2
+				
+			  ,u3.user_cd as c_user_cd_3
+		      ,u3.user_nm as c_user_nm_3
+			  ,u3.dept_nm as dept_nm_3
+			  ,u3.duty_nm as duty_nm_3
+			  ,t2.system_gb_nm 
+		FROM WS_USER_AGENT a
+		    ,WS_CUSTOM_CODE b
+		    left outer join wsv_user u on u.user_cd = b.c_user_cd
+			left outer join wsv_user u1 on u1.user_cd = b.c_user_cd_1
+			left outer join wsv_user u2 on u2.user_cd = b.c_user_cd_2
+			left outer join wsv_user u3 on u3.user_cd = b.c_user_cd_3 
+			left outer join ws_system_gb t2 on t2.system_gb_id  = b.c_etc_5  
+		WHERE 1=1
+		<isNotEmpty property="user_cd">
+		and	  a.USER_CD = #user_cd#
+		</isNotEmpty>
+		AND   a.AGENT_NAME = b.C_CD
+		AND   a.del_yn = 'N'
+		AND   b.del_yn = 'N'
+		<isNotEmpty property="a_user_cd">
+			and a.USER_CD = #a_user_cd#
+		</isNotEmpty> 
+		<isNotEmpty property="s_value">
+			<isEqual prepend="and" property="s_combo" compareValue="c_cd">
+				b.c_cd like '%'||#s_value#||'%'
+				<isNotEmpty property="s_value2_1">
+				escape #s_value2_1#
+				</isNotEmpty>
+			</isEqual>
+			<isEqual prepend="and" property="s_combo" compareValue="c_nm">
+				b.c_nm like '%'||#s_value#||'%'
+			</isEqual>
+		</isNotEmpty>
+	</select>
+	
+	<select id="userMapServerList" resultClass="CommonBean" parameterClass="java.util.Map">
+		<isEmpty property="cmd_node">
+		SELECT C_CD, C_NM, C_ETC_1, C_ETC_2, C_ETC_3, C_ETC_4, C_ETC_5, C_ETC_6, C_ETC_7, C_ETC_8, agt_port_ft, agt_home
+		</isEmpty>
+		
+		<isNotEmpty property="cmd_node">
+		SELECT DISTINCT C_CD, C_NM, C_ETC_1, C_ETC_2, C_ETC_3, C_ETC_4, C_ETC_5, C_ETC_6, C_ETC_7, C_ETC_8, agt_port_ft, agt_home
+		</isNotEmpty>
+			 
+		  FROM ( 
+				SELECT b.C_CD 
+					  ,b.C_NM 
+					  ,b.C_ETC_1 
+					  ,b.C_ETC_2
+					  <!-- 컬럼내부 계정 순서가 동일하지 않아 DISTINCT가 제대로 안되는 증상으로 인해 c_etc_3컬럼의 order by c_cd 값을 c.owner로 변경 -->
+					  ,LISTAGG(c.owner, ',') WITHIN group(order BY c.owner) OVER(PARTITION BY c_cd) AS C_ETC_3  
+					  ,b.C_ETC_4
+					  ,b.C_ETC_5
+					  ,b.C_ETC_6
+					  ,b.C_ETC_7
+					  ,b.C_ETC_8
+					  ,b.C_ETC_92
+					  ,(SELECT agt_port_ft FROM WS_AGENT_PREVIEW WHERE hostname = b.c_cd and agt_mac = b.c_etc_93) AS agt_port_ft
+					  ,(SELECT agt_home FROM WS_AGENT_PREVIEW WHERE hostname = b.c_cd and agt_mac = b.c_etc_93) AS agt_home 
+				FROM WS_USER u
+					,WS_USER_AGENT a
+				    ,WS_CUSTOM_CODE b
+				    ,ws_user_agent_owner c 
+				WHERE 1=1
+				and u.user_cd = a.user_cd
+				AND a.agent_name = c.agent_name
+				AND u.user_cd = c.user_cd
+			
+				<isNotEmpty property="user_cd"> 
+					and	  a.USER_CD = #user_cd#
+					and   b.use_yn = 'Y'
+				</isNotEmpty>
+			
+				AND   a.AGENT_NAME = b.C_CD
+				AND   b.del_yn = 'N'
+				AND   b.C_ETC_3 != 'SSH'
+			
+				<isNotEmpty property="a_user_cd">
+					and a.USER_CD = #a_user_cd#
+				</isNotEmpty>
+				 
+				<isNotEmpty property="s_value">
+					<isEqual prepend="and" property="s_combo" compareValue="c_cd">
+						b.c_cd like '%'||#s_value#||'%'
+					</isEqual>
+					<isEqual prepend="and" property="s_combo" compareValue="c_nm">
+						b.c_nm like '%'||#s_value#||'%'
+					</isEqual>
+				</isNotEmpty>
+		
+				UNION ALL
+				
+				SELECT b.C_CD 
+					  ,b.C_NM 
+					  ,b.C_ETC_1 
+					  ,b.C_ETC_2
+					  <!-- 컬럼내부 계정 순서가 동일하지 않아 DISTINCT가 제대로 안되는 증상으로 인해 c_etc_3컬럼의  order by c_cd 값을 c.owner로 변경 -->
+					  ,LISTAGG(c.owner, ',') WITHIN group(order BY c.owner) OVER(PARTITION BY c_cd) AS C_ETC_3
+					  ,b.C_ETC_4
+					  ,b.C_ETC_5
+					  ,b.C_ETC_6
+					  ,b.C_ETC_7
+					  ,b.C_ETC_8
+					  ,b.C_ETC_92
+					  ,(SELECT agt_port_ft FROM WS_AGENT_PREVIEW WHERE hostname = b.c_cd and agt_mac = b.c_etc_93) AS agt_port_ft
+					  ,(SELECT agt_home FROM WS_AGENT_PREVIEW WHERE hostname = b.c_cd and agt_mac = b.c_etc_93) AS agt_home 
+				FROM WS_USER u
+					,ws_group_agent a
+				    ,WS_CUSTOM_CODE b
+				    ,ws_group_agent_owner c
+				WHERE 1=1
+<!-- 				AND u.GROUP_cd = a.GROUP_cd -->
+				AND	INSTR(',' || NVL(u.GROUP_cd, '') || ',', ',' || a.GROUP_cd || ',') > 0
+				AND a.agent_name = c.agent_name
+<!-- 				AND u.group_cd = c.group_cd -->
+				AND	INSTR(',' || NVL(u.GROUP_cd, '') || ',', ',' || c.GROUP_cd || ',') > 0
+			
+				<isNotEmpty property="user_cd"> 
+					AND	  u.USER_CD = #user_cd#
+					AND   b.use_yn = 'Y'
+				</isNotEmpty>
+			
+				AND   a.AGENT_NAME = b.C_CD
+				AND   b.del_yn = 'N'
+				AND   b.C_ETC_3 != 'SSH'
+			
+				<isNotEmpty property="a_user_cd">
+					AND u.USER_CD = #a_user_cd#
+				</isNotEmpty>
+				 
+				<isNotEmpty property="s_value">
+					<isEqual prepend="and" property="s_combo" compareValue="c_cd">
+						b.c_cd like '%'||#s_value#||'%'
+					</isEqual>
+					<isEqual prepend="and" property="s_combo" compareValue="c_nm">
+						b.c_nm like '%'||#s_value#||'%'
+					</isEqual>
+				</isNotEmpty>
+				
+				)
+		
+		group by C_CD, C_NM, C_ETC_1, C_ETC_2, C_ETC_3, C_ETC_4, C_ETC_5, C_ETC_6, C_ETC_7, C_ETC_8, C_ETC_92, agt_port_ft, agt_home
+		order by C_CD, C_NM
+	</select>
+	
+	<select id="userMapServerList2" resultClass="CommonBean" parameterClass="java.util.Map">
+		<isEmpty property="cmd_node">
+		SELECT C_CD, C_NM, C_ETC_1, C_ETC_2, C_ETC_3, C_ETC_4, C_ETC_5, C_ETC_6, C_ETC_7, agt_port_ft, agt_home
+		</isEmpty>
+		
+		<isNotEmpty property="cmd_node">
+		SELECT DISTINCT C_CD, C_NM, C_ETC_1, C_ETC_2, C_ETC_3, C_ETC_4, C_ETC_5, C_ETC_6, C_ETC_7, agt_port_ft, agt_home
+		</isNotEmpty>
+			 
+		  FROM ( 
+				SELECT b.C_CD 
+					  ,b.C_NM 
+					  ,b.C_ETC_1 
+					  ,b.C_ETC_2
+					  ,c.owner AS C_ETC_3
+					  ,b.C_ETC_4
+					  ,b.C_ETC_5
+					  ,b.C_ETC_6
+					  ,b.C_ETC_7
+					  ,b.C_ETC_92
+					  ,(SELECT agt_port_ft FROM WS_AGENT_PREVIEW WHERE hostname = b.c_cd and agt_mac = b.c_etc_93) AS agt_port_ft 
+					  ,(SELECT agt_home FROM WS_AGENT_PREVIEW WHERE hostname = b.c_cd and agt_mac = b.c_etc_93) AS agt_home
+				FROM WS_USER u
+					,WS_USER_AGENT a
+				    ,WS_CUSTOM_CODE b
+				    ,ws_user_agent_owner c 
+				WHERE 1=1
+				and u.user_cd = a.user_cd
+				AND a.agent_name = c.agent_name
+				AND u.user_cd = c.user_cd
+			
+				<isNotEmpty property="user_cd"> 
+					and	  a.USER_CD = #user_cd#
+					and   b.use_yn = 'Y'
+				</isNotEmpty>
+			
+				AND   a.AGENT_NAME = b.C_CD
+				AND   b.del_yn = 'N'
+				AND   b.C_ETC_3 != 'SSH'
+			
+				<isNotEmpty property="a_user_cd">
+					and a.USER_CD = #a_user_cd#
+				</isNotEmpty>
+				 
+				<isNotEmpty property="s_value">
+					<isEqual prepend="and" property="s_combo" compareValue="c_cd">
+						b.c_cd like '%'||#s_value#||'%'
+					</isEqual>
+					<isEqual prepend="and" property="s_combo" compareValue="c_nm">
+						b.c_nm like '%'||#s_value#||'%'
+					</isEqual>
+				</isNotEmpty>
+		
+				UNION ALL
+				
+				SELECT b.C_CD 
+					  ,b.C_NM 
+					  ,b.C_ETC_1 
+					  ,b.C_ETC_2
+					  ,c.owner AS C_ETC_3
+					  ,b.C_ETC_4
+					  ,b.C_ETC_5
+					  ,b.C_ETC_6
+					  ,b.C_ETC_7
+					  ,b.C_ETC_92
+					  ,(SELECT agt_port_ft FROM WS_AGENT_PREVIEW WHERE hostname = b.c_cd and agt_mac = b.c_etc_93) AS agt_port_ft
+					  ,(SELECT agt_home FROM WS_AGENT_PREVIEW WHERE hostname = b.c_cd and agt_mac = b.c_etc_93) AS agt_home 
+				FROM WS_USER u
+					,ws_group_agent a
+				    ,WS_CUSTOM_CODE b
+				    ,ws_group_agent_owner c
+				WHERE 1=1
+<!-- 				AND u.GROUP_cd = a.GROUP_cd -->
+				AND	INSTR(',' || NVL(u.GROUP_cd, '') || ',', ',' || a.GROUP_cd || ',') > 0
+				AND a.agent_name = c.agent_name
+<!-- 				AND u.group_cd = c.group_cd -->
+				AND	INSTR(',' || NVL(u.GROUP_cd, '') || ',', ',' || c.GROUP_cd || ',') > 0
+			
+				<isNotEmpty property="user_cd"> 
+					and	  u.USER_CD = #user_cd#
+					and   b.use_yn = 'Y'
+				</isNotEmpty>
+			
+				AND   a.AGENT_NAME = b.C_CD
+				AND   b.del_yn = 'N'
+				AND   b.C_ETC_3 != 'SSH'
+			
+				<isNotEmpty property="a_user_cd">
+					and u.USER_CD = #a_user_cd#
+				</isNotEmpty>
+				 
+				<isNotEmpty property="s_value">
+					<isEqual prepend="and" property="s_combo" compareValue="c_cd">
+						b.c_cd like '%'||#s_value#||'%'
+					</isEqual>
+					<isEqual prepend="and" property="s_combo" compareValue="c_nm">
+						b.c_nm like '%'||#s_value#||'%'
+					</isEqual>
+				</isNotEmpty>
+				
+				)
+		
+		group by C_CD, C_NM, C_ETC_1, C_ETC_2, C_ETC_3, C_ETC_4, C_ETC_5, C_ETC_6, C_ETC_7, C_ETC_92, agt_port_ft, agt_home
+		order by C_CD, C_NM
+	</select>
+	
+	<select id="adminMapServerList" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT C_CD 
+			  ,C_NM 
+			  ,C_ETC_1 
+			  ,C_ETC_2
+			  ,C_ETC_3 as C_ETC_7
+			  ,C_ETC_4
+			  ,C_ETC_5
+			  ,C_ETC_6
+			  ,C_ETC_7 as C_ETC_3
+			  ,C_ETC_92
+			  ,agt_port_ft
+			  ,agt_home
+		FROM 	(				  
+							  
+					  SELECT  a.C_CD 
+							  ,a.C_NM 
+							  ,a.C_ETC_1 
+							  ,a.C_ETC_2
+							  ,a.C_ETC_3
+							  ,a.C_ETC_4
+							  ,a.C_ETC_5
+							  ,a.C_ETC_6
+							  ,a.C_ETC_7
+							  ,a.C_ETC_92
+							  ,agt_port_ft
+							  ,agt_home
+		 				FROM (
+				       			 SELECT b.C_CD 
+									  ,b.C_NM 
+									  ,b.C_ETC_1 
+									  ,b.C_ETC_2
+									  ,b.C_ETC_3
+									  ,b.C_ETC_4
+									  ,b.C_ETC_5
+									  ,b.C_ETC_6
+									  ,REGEXP_SUBSTR(b.C_ETC_7, '[^,]+', 1, lv) AS C_ETC_7
+									  ,b.C_ETC_92
+									  ,(SELECT agt_port_ft FROM WS_AGENT_PREVIEW WHERE hostname = b.c_cd and agt_mac = b.c_etc_93) AS agt_port_ft
+									  ,(SELECT agt_home FROM WS_AGENT_PREVIEW WHERE hostname = b.c_cd and agt_mac = b.c_etc_93) AS agt_home 
+							     FROM WS_CUSTOM_CODE b, (SELECT LEVEL lv FROM dual CONNECT BY LEVEL <![CDATA[<=]]> 300)
+				       			 WHERE b.c_gb = 'CMD_NODE'
+				        		 AND lv <![CDATA[<=]]> LENGTH(C_ETC_7) - LENGTH(REPLACE(C_ETC_7, ',')) + 1
+				       			 and b.del_yn='N'
+				       			 and b.use_yn='Y'
+				       			 and b.C_ETC_3 != 'SSH'
+		        				<isNotEmpty property="s_value">
+									<isEqual prepend="and" property="s_combo" compareValue="c_cd">
+										b.c_cd like '%'||#s_value#||'%'
+									</isEqual>
+									<isEqual prepend="and" property="s_combo" compareValue="c_nm">
+										b.c_nm like '%'||#s_value#||'%'
+									</isEqual>
+								</isNotEmpty>
+		 				) A
+		) dual
+		group by C_CD, C_NM, C_ETC_1, C_ETC_2, C_ETC_3, C_ETC_4, C_ETC_5, C_ETC_6, C_ETC_7, C_ETC_92, agt_port_ft, agt_home
+		ORDER BY C_CD, C_NM
+	</select>
+	
+	<select id="accountList" resultClass="CommonBean" parameterClass="java.util.Map">
+	
+		SELECT C_ETC_7, C_CD 
+		FROM WS_CUSTOM_CODE 
+		WHERE c_gb = 'CMD_NODE'
+		<isNotEmpty property="s_c_cd">
+			and c_cd = #s_c_cd#
+		</isNotEmpty>
+		
+	</select>
+	
+	<select id="server_accountList" resultClass="CommonBean" parameterClass="java.util.Map">
+	
+		SELECT hostname
+			  ,owner
+		FROM WS_AGENT_OWNER_PREVIEW 
+		WHERE 1=1
+		<isNotEmpty property="hostname">
+			AND HOSTNAME = #hostname#
+		</isNotEmpty>
+		<isNotEmpty property="agt_mac">
+			AND AGT_MAC = #agt_mac#
+		</isNotEmpty>
+		
+	</select>
+	
+	<select id="compareServerList" resultClass="CommonBean" parameterClass="java.util.Map">
+	
+		SELECT C_CD
+		FROM WS_CUSTOM_CODE 
+		WHERE c_gb = 'CMD_NODE' AND USE_YN = 'Y' AND DEL_YN = 'N' 
+		<isNotEmpty property="hostname">
+			AND C_CD != #hostname#
+		</isNotEmpty>
+		
+	</select>
+	
+	<select id="agentOwnerList" resultClass="CommonBean" parameterClass="java.util.Map">
+	
+		SELECT group_cd
+	  		  ,agent_name
+	  	      ,owner
+		FROM WS_GROUP_AGENT_OWNER 
+		WHERE AGENT_NAME = #s_c_cd# 
+			AND	GROUP_CD = #s_group_cd#
+		
+	</select>
+	
+	<select id="agentUserOwnerList" resultClass="CommonBean" parameterClass="java.util.Map">
+	
+		SELECT user_cd
+	  		  ,agent_name
+	  	      ,owner
+		FROM WS_USER_AGENT_OWNER 
+		WHERE AGENT_NAME = #s_c_cd# 
+			AND	USER_CD = #s_user_cd#
+		
+	</select>
+	
+	<select id="JobOwners" resultClass="CommonBean" parameterClass="java.util.Map">
+		
+		 SELECT REGEXP_SUBSTR(C_ETC_7, '[^,]+', 1, lv) C_ETC_7
+		 FROM WS_CUSTOM_CODE, (SELECT LEVEL lv FROM dual CONNECT BY LEVEL <![CDATA[<=]]> 99)
+		 WHERE 1=1
+		 AND lv <![CDATA[<=]]> LENGTH(C_ETC_7) - LENGTH(REPLACE(C_ETC_7, ',')) + 1
+		 AND C_GB = 'CMD_NODE'
+		 AND c_cd = #hostname# 
+		
+	</select>
+	
+	<select id="CompareServer" resultClass="CommonBean" parameterClass="java.util.Map">
+		
+		 SELECT REGEXP_SUBSTR(C_ETC_8, '[^,]+', 1, lv) C_ETC_8
+		 FROM WS_CUSTOM_CODE, (SELECT LEVEL lv FROM dual CONNECT BY LEVEL <![CDATA[<=]]> 99)
+		 WHERE 1=1
+		 AND lv <![CDATA[<=]]> LENGTH(C_ETC_8) - LENGTH(REPLACE(C_ETC_8, ',')) + 1
+		 AND C_GB = 'CMD_NODE'
+		 AND c_cd = #hostname# 
+		
+	</select>
+		
+	
+	<select id="customCodeList" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT * FROM(
+		
+		SELECT TTT.* FROM(
+			
+			select 
+				cc.c_gb
+				,cc.c_cd
+				,cc.c_nm
+				
+				,cc.c_etc_1
+				,cc.c_etc_2
+				,cc.c_etc_3
+				,cc.c_etc_4
+				,cc.c_etc_5
+				,cc.c_etc_6
+				<isNull property="cronYn" >
+				,cc.c_etc_7
+				</isNull>
+				<isNotEmpty property="cronYn">
+				,t4.c_etc_7
+				</isNotEmpty>
+				,cc.c_etc_8
+				,cc.c_etc_9
+				
+<!-- 				,(case when cc.c_etc_91 is not null and length(cc.c_etc_91)>0 then substr(cc.c_etc_91,1,10)||'...' else null end) as c_etc_91 -->
+<!-- 				,(case when cc.c_etc_92 is not null and length(cc.c_etc_92)>0 then substr(cc.c_etc_92,1,10)||'...' else null end) as c_etc_92 -->
+				,cc.c_etc_91 
+				,cc.c_etc_92 
+				,cc.c_etc_93
+				,to_char(cc.ins_date,'YYYY-MM-DD HH24:MI:SS') as ins_date
+				
+				,u.user_cd as c_user_cd
+				,u.user_nm as c_user_nm
+				,u.dept_nm as dept_nm
+				,u.duty_nm as duty_nm
+				
+				,u1.user_cd as c_user_cd_1
+				,u1.user_nm as c_user_nm_1
+				,u1.dept_nm as dept_nm_1
+				,u1.duty_nm as duty_nm_1
+				
+				,u2.user_cd as c_user_cd_2
+				,u2.user_nm as c_user_nm_2
+				,u2.dept_nm as dept_nm_2
+				,u2.duty_nm as duty_nm_2
+				
+				,u3.user_cd as c_user_cd_3
+				,u3.user_nm as c_user_nm_3
+				,u3.dept_nm as dept_nm_3
+				,u3.duty_nm as duty_nm_3
+				
+				,cc.sort
+				,cc.use_yn
+				,cc.group_cd
+				,getGroupNm(cc.group_cd) as group_nm
+				,cc.dept_cd as group_dept_cd
+				,getDeptnm(cc.dept_cd) as group_dept_nm
+				
+				,(SELECT AGT_PORT_FT FROM WS_AGENT_PREVIEW a WHERE a.hostname = cc.C_ETC_91  AND a.agt_mac = cc.c_etc_93) AGT_PORT_FT
+				,u4.dir_nm
+				,t1.config_id
+				,t1.menu_m_nm
+				,t2.system_gb_id 
+				,t2.system_gb_nm
+				,t3.work_gb_id
+				,t3.work_gb_nm
+				
+				,(select count(1) from ws_job_info s1 left outer join ws_def_job s2 on s1.job_id = s2.job_id where s1.del_yn = 'N' and s1.job_work = cc.c_cd and s2.cal_cd = 'ETC') as irregular
+				,(select count(1) from ws_job_info s1 left outer join ws_def_job s2 on s1.job_id = s2.job_id where s1.del_yn = 'N' and s1.job_work = cc.c_cd and s2.cal_cd != 'ETC') as regular
+				,(SELECT COUNT(1) FROM ws_def_job s1 LEFT OUTER JOIN ws_job_info s2 ON s1.job_id = s2.job_id AND s1.ver_seq = s2.ver_seq  WHERE s1.cmd_node = cc.c_cd) AS job_cnt
+			from ws_custom_code cc
+					left outer join wsv_user u on u.user_cd = cc.c_user_cd
+					left outer join wsv_user u1 on u1.user_cd = cc.c_user_cd_1
+					left outer join wsv_user u2 on u2.user_cd = cc.c_user_cd_2
+					left outer join wsv_user u3 on u3.user_cd = cc.c_user_cd_3
+					left outer join (SELECT agent_name, listagg(dir_nm, ', ') WITHIN GROUP (ORDER BY agent_name) AS dir_nm FROM ws_dir_agent GROUP BY agent_name) u4 ON u4.agent_name = cc.c_cd
+					left outer join ws_menu_m t1 on t1.config_id = cc.c_etc_4
+					left outer join ws_system_gb t2 on t2.system_gb_id = cc.c_etc_5
+					left outer join ws_work_gb t3 on t3.work_gb_id = cc.c_etc_6
+					
+					<isNotEmpty property="cronYn">
+						JOIN (SELECT HOST_NAME, REGEXP_REPLACE(LISTAGG(OWNER,',') WITHIN GROUP (ORDER BY OWNER), '([^,]+)(,\1)*(,|$$)', '\1\3') AS C_ETC_7  FROM WS_CRONTAB_INFO GROUP BY HOST_NAME) t4 ON cc.c_cd = t4.host_name
+					</isNotEmpty> 
+			where 1=1
+			and cc.del_yn='N'
+			and cc.c_gb = #s_c_gb#
+			
+		<isNotEmpty property="s_use_yn">
+			and cc.use_yn = #s_use_yn#
+		</isNotEmpty>
+		
+		<isNotEmpty property="s_c_cd">
+			and cc.c_cd = #s_c_cd#
+		</isNotEmpty>
+		
+		<isNotEmpty property="sl_c_cd">
+			and cc.c_cd like '%'||#sl_c_cd#||'%'
+		</isNotEmpty>
+		
+		<isNotEmpty property="s_in_c_cds">
+			and cc.c_cd in (
+				<iterate open="" conjunction="," close="" property="s_in_c_cds">
+					#s_in_c_cds[]#
+				</iterate>
+				)
+		</isNotEmpty>
+		<isNotEmpty property="s_not_c_cds">
+			and cc.c_cd not in (
+				<iterate open="" conjunction="," close="" property="s_not_c_cds">
+					#s_not_c_cds[]#
+				</iterate>
+				)
+		</isNotEmpty>
+			
+		<isNotEmpty property="s_c_etc_1">
+			and cc.c_etc_1 = #s_c_etc_1#
+		</isNotEmpty>
+		
+		<isNotEmpty property="s_c_etc_4">
+			and cc.c_etc_4 = #s_c_etc_4#
+		</isNotEmpty>
+		
+	<isNotEmpty property="s_c_etc_5">
+		<isEqual property="s_c_gb" compareValue="CTM_JOB_WORK">
+			and ( cc.c_etc_5=null or cc.c_etc_5='' or cc.c_etc_5 = #s_c_etc_5#)
+		</isEqual>
+		<isNotEqual property="s_c_gb" compareValue="CTM_JOB_WORK">
+			and cc.c_etc_5 = #s_c_etc_5#
+		</isNotEqual>
+	</isNotEmpty>
+			
+	<isNotEmpty property="s_job_kind">
+		<isEqual property="s_job_kind" compareValue="N/A">
+			and cc.c_etc_4 is null
+		</isEqual>
+		<isNotEqual property="s_job_kind" compareValue="N/A">
+			and cc.c_etc_4 = #s_job_kind# 
+		</isNotEqual>
+	</isNotEmpty>
+			
+	<isNotEmpty property="s_svr_grp">
+		<isEqual property="s_svr_grp" compareValue="N/A">
+			and cc.c_etc_5 is null
+		</isEqual>
+		<isNotEqual property="s_svr_grp" compareValue="N/A">
+			and cc.c_etc_5 = #s_svr_grp#
+		</isNotEqual>
+	</isNotEmpty>
+			
+	<isNotEmpty property="s_svr_grp_s">
+		<isEqual property="s_svr_cg" compareValue="WORK">
+			and cc.c_etc_6 = #s_svr_grp_s#
+		</isEqual>
+		<isEqual property="s_svr_cg" compareValue="OS">
+			and cc.c_etc_4 = #s_svr_grp_s#
+		</isEqual>	
+	</isNotEmpty>
+			
+	<isNotEmpty property="s_c_user_cd">
+		and (
+			u.user_cd = #s_c_user_cd#
+			or u1.user_cd = #s_c_user_cd#
+			or u2.user_cd = #s_c_user_cd#
+			or u3.user_cd = #s_c_user_cd#
+			or cc.group_cd = (SELECT group_cd FROM ws_user WHERE user_cd = #s_c_user_cd#)
+			or cc.dept_cd = (SELECT dept_cd FROM ws_user WHERE user_cd = #s_c_user_cd#)
+			)
+	</isNotEmpty>
+			
+	<isNotEqual property="ss_user_gb" compareValue="99">
+		<isNotEqual property="ss_user_gb" compareValue="98">	
+			<isNotEmpty property="group_cd">
+				<isNotEmpty property="dept_cd">
+					and (
+<!-- 						cc.group_cd = #group_cd# -->
+						INSTR(',' || NVL(#group_cd#, '') || ',', ',' || cc.group_cd || ',') > 0
+						or cc.dept_cd = #dept_cd#
+					)
+				</isNotEmpty>
+				<isEmpty property="dept_cd">
+<!-- 					and cc.group_cd = #group_cd# -->
+					and INSTR(',' || NVL(#group_cd#, '') || ',', ',' || cc.group_cd || ',') > 0
+				</isEmpty>
+			</isNotEmpty>
+		</isNotEqual>
+	</isNotEqual>
+			
+		)TTT
+		order by sort
+			<isEqual property="s_c_gb" compareValue="CMD_NODE">, c_cd,c_etc_5,c_etc_6</isEqual>
+			<isEqual property="s_c_gb" compareValue="JOB_WORK">, c_nm,c_etc_4,c_etc_5,c_etc_6</isEqual>
+			
+		
+		) TTTT
+	</select>
+	
+	<!--  customCodeList 쿼리에서 환경설정 > 기본설정 페이지에서 정렬(sort)값으로 정렬시 use_yn값으로 인해 정렬이 틀어지는 현상으로 인해
+			"case when use_yn='Y' then 0 else 1 end," 부분 제거한 쿼리로 수정 (아래는 수정전 원본)-->
+	<!--	order by 
+			case when use_yn='Y' then 0 else 1 end,sort
+			<isEqual property="s_c_gb" compareValue="CMD_NODE">,c_etc_5,c_etc_6</isEqual>
+			<isEqual property="s_c_gb" compareValue="JOB_WORK">,c_etc_4,c_etc_5,c_etc_6</isEqual>
+			,c_cd
+		
+		) TTTT -->
+	
+	<select id="customCodeDetail" resultClass="CommonBean" parameterClass="java.util.Map">
+			select 
+				cc.c_gb
+				,cc.c_cd
+				,cc.c_nm
+				,cc.c_etc_1
+				,cc.c_etc_2
+				,cc.c_etc_3
+				,cc.c_etc_4
+				,cc.c_etc_5
+				,cc.c_etc_6
+				,cc.c_etc_7
+				,cc.c_etc_8
+				,cc.c_etc_9
+				
+				,cc.c_etc_91
+				,cc.c_etc_92
+				
+				,u.user_cd as c_user_cd
+				,u.user_nm as c_user_nm
+				,u.dept_nm as dept_nm
+				,u.duty_nm as duty_nm
+				
+				,u1.user_cd as c_user_cd_1
+				,u1.user_nm as c_user_nm_1
+				,u1.dept_nm as dept_nm_1
+				,u1.duty_nm as duty_nm_1
+				
+				,u2.user_cd as c_user_cd_2
+				,u2.user_nm as c_user_nm_2
+				,u2.dept_nm as dept_nm_2
+				,u2.duty_nm as duty_nm_2
+				
+				,u3.user_cd as c_user_cd_3
+				,u3.user_nm as c_user_nm_3
+				,u3.dept_nm as dept_nm_3
+				,u3.duty_nm as duty_nm_3
+				
+				,cc.sort
+				,cc.use_yn
+				,cc.del_yn
+				,cc.group_cd
+				,cc.dept_cd
+			from ws_custom_code cc 
+					left outer join wsv_user u on u.user_cd = cc.c_user_cd
+					left outer join wsv_user u1 on u1.user_cd = cc.c_user_cd_1
+					left outer join wsv_user u2 on u2.user_cd = cc.c_user_cd_2
+					left outer join wsv_user u3 on u3.user_cd = cc.c_user_cd_3
+				
+			where 1=1
+			and cc.c_gb = #s_c_gb#
+			and cc.c_cd = #s_c_cd#
+			
+	</select>
+	
+	<select id="customCodeDetail_temp" resultClass="CommonBean" parameterClass="java.util.Map">
+			select 
+				cc.c_gb
+				,cc.c_cd
+				,cc.c_nm
+				,cc.c_etc_1
+				,cc.c_etc_2
+				,cc.c_etc_3
+				,cc.c_etc_4
+				,cc.c_etc_5
+				,cc.c_etc_6
+				,cc.c_etc_7
+				,cc.c_etc_8
+				,cc.c_etc_9
+				,cc.c_etc_91
+				,cc.c_etc_92
+			from ws_custom_code cc
+			where 1=1
+			and cc.c_gb = 'S_CD'
+			and cc.c_cd = 'TEMP'
+	</select>
+	
+	<select id="svrGrpCntList" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT * FROM(
+		
+		SELECT TTT.* FROM(
+			
+			select 
+				cc.c_etc_5 as svr_grp
+			    <isNotEmpty property="s_svr_cg">
+					<isEqual property="s_svr_cg" compareValue="WORK">
+					,cc.c_etc_6 as svr_grp_s
+					</isEqual>
+					<isEqual property="s_svr_cg" compareValue="OS">
+					,cc.c_etc_4 as svr_grp_s
+					</isEqual>
+				</isNotEmpty>
+				<isEmpty property="s_svr_cg">
+					,null as svr_grp_s
+				</isEmpty>
+			    
+			     ,count(1) as svr_cnt
+				
+			from ws_custom_code cc
+						<isEqual property="gb" compareValue="ACT">
+							left outer join ws_act_job t1 on t1.cmd_node = cc.c_cd and t1.order_ymd = #s_order_ymd# 
+							left outer join ws_job_info t2 on t1.job_id = t2.job_id and t1.ver_seq = t2.ver_seq
+						</isEqual>
+						<isEqual property="gb" compareValue="DEF">
+							left outer join ws_def_job t1 on t1.cmd_node = cc.c_cd
+							left outer join ws_job_info t2 on t1.job_id = t2.job_id and t1.ver_seq = t2.ver_seq
+						</isEqual>
+						
+			where 1=1
+			and cc.c_gb = 'CMD_NODE'
+			and cc.del_yn='N' and cc.use_yn='Y'
+			
+			<isNotEmpty property="gb">
+			and t1.job_id is not null and t2.job_id is not null
+			and t2.job_kind = #s_job_kind#
+			</isNotEmpty>
+			
+			<isNotEmpty property="s_svr_grp">
+				and cc.c_etc_5 = #s_svr_grp#
+			</isNotEmpty>
+			<isEqual property="s_svr_cg" compareValue="WORK">
+				<isNotEmpty property="s_svr_grp_s">
+					and cc.c_etc_6 = #s_svr_grp_s#
+				</isNotEmpty>
+				group by cc.c_etc_5, cc.c_etc_6
+			</isEqual>
+			<isEqual property="s_svr_cg" compareValue="OS">
+				<isNotEmpty property="s_svr_grp_s">
+					and cc.c_etc_4 = #s_svr_grp_s#
+				</isNotEmpty>
+				group by cc.c_etc_5, cc.c_etc_4
+			</isEqual>
+		
+		)TTT where 1=1
+		
+		<isNotEmpty property="gb">
+			and svr_cnt>0
+		</isNotEmpty>
+		
+		order by svr_grp, svr_grp_s
+		
+		) TTTT
+	</select>
+	
+	<select id="calendarList" resultClass="CommonBean" parameterClass="java.util.Map">
+		select cal_cd from ws_cal group by cal_cd
+	</select>
+	
+	<select id="calYList" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT * FROM(
+		
+		SELECT TTT.* FROM(
+		
+			select distinct
+				t2.c_cd
+				,t2.sort
+				,t1.cal_y
+			from ws_cal t1 left outer join ws_custom_code t2 on t2.c_gb='CAL_CD' and t2.c_cd = t1.cal_cd
+			where 1=1
+			and t2.del_yn='N'
+			and t2.use_yn='Y'
+			and t1.cal_y <![CDATA[>=]]> to_char(current_timestamp,'yyyy')
+			
+		)TTT
+		order by sort,cal_y
+		
+		) TTTT
+	</select>
+	
+	<select id="calYList2" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT CAL_CD
+			  ,CAL_Y 
+		FROM WS_CAL
+		WHERE 1=1
+		<isNotEmpty property="s_cal_cd">
+			AND CAL_CD = #s_cal_cd#
+		</isNotEmpty>
+		
+		GROUP BY CAL_CD, CAL_Y
+		ORDER BY CAL_Y DESC
+	</select>
+	
+	<select id="calExList" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT * FROM(
+		
+		SELECT TTT.* FROM(
+		
+			select 
+				cal_cd
+				,m_cal_cd
+				,getCCodeNm('CAL_CD',t1.m_cal_cd) as m_cal_nm
+				
+				,cal_month
+				,cal_week
+				,cal_day
+				
+			from ws_cal_ex t1
+			where 1=1
+			<isNotEmpty property="s_cal_cd">
+				and cal_cd = #s_cal_cd#
+			</isNotEmpty>
+			<isNotEmpty property="s_m_cal_cd">
+				and m_cal_cd = #s_m_cal_cd#
+			</isNotEmpty>
+			
+		)TTT
+		
+		) TTTT
+	</select>
+	
+	<select id="calDateList" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT * FROM(
+		
+		SELECT TTT.* FROM(
+		
+			select 
+				cal_cd as c_cd
+				,cal_y
+				,cal_ymd
+			from ws_cal
+			where 1=1
+			and cal_cd = #s_cal_cd#
+			and cal_y = #s_year#
+			
+		)TTT
+		order by cal_ymd
+		
+		) TTTT
+		
+	</select>
+	
+	<select id="agentList" resultClass="CommonBean" parameterClass="java.util.Map">
+	<![CDATA[
+		select 
+			agent_name as c_cd
+			,agent_ip as c_etc_1
+			,agent_port as c_etc_2
+			,agent_os as c_etc_4
+			,agent_work_gb as c_etc_5
+			,agent_sys_gb as c_etc_6
+			,agent_status 
+			,ag_ver 
+			,ag_pl_ver 
+			,server_host 
+			,server_port 
+			,server_ag_port 
+			,ag_max_thread 
+			,ag_for_thread 
+			,sysout_maxday 
+			,log_maxday 
+			,ft_size 
+			,sysout_err_all 
+			,ag_cur_thread 
+			,ag_size 
+			,ag_pl_size 
+			,udt_date 
+			,udt_user_cd 
+			,udt_user_ip
+		from ws_agent t1
+		where 1=1
+		
+	]]>
+	
+		<isNotEmpty property="use_yn">
+			and use_yn = #use_yn#
+		</isNotEmpty>
+		<isNotEmpty property="s_svr_grp">
+			and agent_work_gb = #s_svr_grp# 
+		</isNotEmpty>
+		<isNotEmpty property="sl_c_cd">
+			and agent_name like ''||#sl_c_cd#||'%'
+		</isNotEmpty>
+		<isNotEmpty property="s_svr_grp_s">
+			and agent_sys_gb = #s_svr_grp_s# 
+		</isNotEmpty>
+		<isNotEmpty property="agent_status">
+			and agent_status = #agent_status# 
+		</isNotEmpty>
+		
+		
+	</select>
+	
+	<select id="agentCntList" resultClass="CommonBean" parameterClass="java.util.Map">
+	<![CDATA[
+		select 
+			count(*) AS c_etc_1
+			, sum(CASE WHEN AGENT_STATUS = 'Y' THEN 1 ELSE 0 END) AS c_etc_2
+			, sum(CASE WHEN AGENT_STATUS = 'Y' THEN 0 ELSE 1 END) AS c_etc_3
+		from ws_agent t1
+		where 1=1
+		and use_yn = 'Y'
+	]]>
+		
+	</select>
+	
+	<select id="fileTransCntList" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT  nvl((CASE WHEN trans_gb = '00' THEN nvl(sum(case when file_result = 'success' then 1 else 0 end),0) END),0) as ps_success_cnt,
+		 		nvl((CASE WHEN trans_gb = '00' THEN nvl(sum(case when file_result = 'fail' then 1 else 0 end),0)  END),0) as ps_fail_cnt,
+		 		nvl((CASE WHEN trans_gb = '01' THEN nvl(sum(case when file_result = 'success' then 1 else 0 end),0) END),0) as ss_success_cnt,
+		 		nvl((CASE WHEN trans_gb = '01' THEN nvl(sum(case when file_result = 'fail' then 1 else 0 end),0)  END),0) as ss_fail_cnt,
+		 		nvl((CASE WHEN trans_gb = '03' THEN nvl(sum(case when file_result = 'success' then 1 else 0 end),0) END),0) as sp_success_cnt,
+		 		nvl((CASE WHEN trans_gb = '03' THEN nvl(sum(case when file_result = 'fail' then 1 else 0 end),0)  END),0) as sp_fail_cnt,
+		 		trans_gb
+		 FROM (
+				SELECT (CASE WHEN tb3.RECEVIE_TRANS_STATUS = 00 THEN 'success' WHEN tb3.RECEVIE_TRANS_STATUS = 01 THEN 'fail' END )AS file_result, tb2.trans_gb
+				  FROM WS_DOC tb1, WS_FILE_TRANS tb2, WS_FILE_TRANS_INFO tb3, WS_USER tb4, WS_USER tb5, WS_USER tb6
+				 WHERE 1=1
+		 		 AND	tb1.doc_etc_1 = tb2.file_seq
+		    	 AND tb2.trans_gb IN ( '00', '01', '03' )
+		   		 AND tb1.doc_state = '02'
+	      		 AND tb2.file_seq = tb3.file_seq
+			     AND tb3.file_sort = '1'
+			     AND tb1.user_cd = tb4.user_cd (+)
+			     AND tb3.send_cd = tb5.user_cd (+)
+			     AND tb3.recevie_cd = tb6.user_cd (+)
+				 AND tb1.user_cd = #s_user_cd#
+				 AND to_char(tb1.report_date, 'YYYYMMDD') = #s_order_ymd#
+				 ORDER BY tb1.doc_cd DESC
+				) T WHERE 1=1
+				
+		  GROUP BY trans_gb
+	</select>
+	
+	<select id="agentPreviewList" resultClass="CommonBean" parameterClass="java.util.Map">
+	<![CDATA[
+		SELECT 
+			HOSTNAME
+			,OS_NAME
+			,OS_VER
+			,MGR_IP
+			,MGR_PORT
+			,AGT_IP
+			,AGT_IPS
+			,AGT_PORT
+			,AGT_MAC
+			,AGT_PORT_FT
+			,AGT_SIZE_FT
+			,AGT_HOME
+			,AGT_USER_START
+			,AGT_VER
+			,AGT_VER_PL
+			,AGT_VER_FT
+			,AGT_THREAD_MAX
+			,AGT_THREAD_CUR
+			,AGT_THREAD_FOR
+			,AGT_LOG_PERIOD
+			,AGT_SYSOUT_PERIOD
+			,AGT_ERR_ALL
+			,MGR_STATUS
+			,AGT_STATUS
+			,AGT_FT_STATUS
+			,AGT_JAR_SIZE
+			,AGT_PLUGIN_JAR_SIZE
+			,AGT_FT_JAR_SIZE
+			,agentP_T.INS_DATE
+			,agentP_T.INS_USER_CD
+			,agentP_T.INS_USER_IP
+			,agentP_T.UDT_DATE
+			,agentP_T.UDT_USER_CD
+			,agentP_T.UDT_USER_IP
+			,customC_T.C_ETC_4
+			,customC_T.C_ETC_5
+			,customC_T.C_ETC_6
+			,customC_T.C_CD
+			,(
+				SELECT LISTAGG(owner, ',')  WITHIN GROUP (ORDER BY owner)
+				FROM WS_AGENT_OWNER_PREVIEW agentOP_T
+				WHERE 1=1
+				AND hostname	= agentP_T.HOSTNAME
+				AND agt_mac		= agentP_T.AGT_MAC
+				AND NOT EXISTS (
+					SELECT 1
+					FROM WS_CUSTOM_CODE
+					WHERE 1=1
+					AND c_gb = 'AGENT_OWNER'
+					AND c_cd = agentOP_T.owner
+				)
+			) as JOB_OWNERS
+			,t1.system_gb_id 
+			,t1.system_gb_nm
+			,t2.work_gb_id 
+			,t2.work_gb_nm
+		FROM WS_AGENT_PREVIEW agentP_T
+		LEFT OUTER JOIN WS_CUSTOM_CODE customC_T
+			ON customC_T.C_GB 		= 'CMD_NODE'
+			AND customC_T.DEL_YN 	= 'N'
+			AND agentP_T.HOSTNAME 	= customC_T.C_ETC_91
+			AND agentP_T.AGT_MAC 	= customC_T.C_ETC_93
+		LEFT OUTER JOIN WS_SYSTEM_GB t1
+			ON t1.system_gb_id = customC_T.c_etc_5
+		LEFT OUTER JOIN WS_WORK_GB t2
+			ON t2.work_gb_id = customC_T.c_etc_6
+		WHERE 1=1
+	]]>
+	<isNotEmpty property="host_name">
+		and LOWER(HOSTNAME) like LOWER('%'||#host_name#||'%') 
+	</isNotEmpty>
+	
+	<isNotEmpty property="host_ip">
+		and AGT_IP like '%'||#host_ip#||'%' 
+	</isNotEmpty>
+	
+	<isNotEmpty property="s_svr_grp">
+		<isEqual property="s_svr_grp" compareValue="N/A">
+			and C_ETC_5 is null
+		</isEqual>
+		<isNotEqual property="s_svr_grp" compareValue="N/A">
+			and C_ETC_5 = #s_svr_grp# 
+		</isNotEqual>
+	</isNotEmpty>
+	
+	<isNotEmpty property="s_os_grp">
+		<isEqual property="s_os_grp" compareValue="N/A">
+			and C_ETC_4 is null
+		</isEqual>
+		<isNotEqual property="s_os_grp" compareValue="N/A">
+			and C_ETC_4 like #s_os_grp# 
+		</isNotEqual>
+	</isNotEmpty>
+		order by HOSTNAME
+	</select>
+	
+	<!-- 21.07.09 관리자-Agent관리- 일괄 변경 추가 -->
+	<select id="agentPreviewList2" resultClass="CommonBean" parameterClass="java.util.Map">
+	<![CDATA[
+		SELECT 
+			HOSTNAME
+			,OS_NAME
+			,OS_VER
+			,MGR_IP
+			,MGR_PORT
+			,AGT_IP
+			,AGT_IPS
+			,AGT_PORT
+			,AGT_MAC
+			,AGT_PORT_FT
+			,AGT_SIZE_FT
+			,AGT_HOME
+			,AGT_USER_START
+			,AGT_VER
+			,AGT_VER_PL
+			,AGT_VER_FT
+			,AGT_THREAD_MAX
+			,AGT_THREAD_CUR
+			,AGT_THREAD_FOR
+			,AGT_LOG_PERIOD
+			,AGT_SYSOUT_PERIOD
+			,AGT_ERR_ALL
+			,AGT_STATUS
+			,AGT_FT_STATUS
+			,T1.INS_DATE
+			,T1.INS_USER_CD
+			,T1.INS_USER_IP
+			,T1.UDT_DATE
+			,T1.UDT_USER_CD
+			,T1.UDT_USER_IP
+			,T2.C_ETC_5
+			,T2.C_ETC_6
+			,T2.C_CD
+		FROM WS_AGENT_PREVIEW T1
+		LEFT OUTER JOIN WS_CUSTOM_CODE T2
+			ON T2.C_GB = 'CMD_NODE'
+			AND T2.DEL_YN = 'N'
+			AND T1.HOSTNAME = T2.C_CD
+			AND T1.AGT_MAC 	= T2.C_ETC_93
+		WHERE 1=1
+	]]>
+	<isNotEmpty property="s_svr_grp">
+		<isEqual property="s_svr_grp" compareValue="N/A">
+			and C_ETC_5 is null
+		</isEqual>
+		<isNotEqual property="s_svr_grp" compareValue="N/A">
+			and C_ETC_5 = #s_svr_grp# 
+		</isNotEqual>
+	</isNotEmpty>
+	<isNotEmpty property="s_os_grp">
+		and OS_NAME = #s_os_grp# 
+	</isNotEmpty>
+	
+	<isNotEmpty property="host_names">
+		and HOSTNAME
+		<iterate prepend="IN" property="host_names" open="(" close=")" conjunction=",">
+		#host_names[]#
+		</iterate>
+	</isNotEmpty>
+	<isNotEmpty property="agt_macs">
+		and AGT_MAC
+		<iterate prepend="IN" property="agt_macs" open="(" close=")" conjunction=",">
+		#agt_macs[]#
+		</iterate>
+	</isNotEmpty>
+		order by HOSTNAME
+	</select>
+	
+	<select id="agentPreviewHostList" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT 
+			HOSTNAME
+			,AGT_MAC
+			,AGT_IP
+			,AGT_PORT_FT
+		FROM WS_AGENT_PREVIEW T1
+		WHERE 1=1
+		<isNotEmpty property="host_name">
+			AND LOWER(HOSTNAME) like LOWER(''||#host_name#||'%') 
+		</isNotEmpty>
+		
+		<isNotEmpty property="host_name_one">
+			AND LOWER(HOSTNAME) = LOWER(#host_name_one#) 
+		</isNotEmpty>
+	
+		<isNotEmpty property="host_ip">
+			AND AGT_IP like ''||#host_ip#||'%' 
+		</isNotEmpty>
+	</select>
+	
+	<!-- 21.07.05 관리자-작업설정관리-계정관리 페이지 추가 -->
+	<select id="ownerList" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT 
+			distinct(aa.OWNER) as owner
+			, bb.C_NM as ch_owner
+		FROM WS_AGENT_OWNER_PREVIEW aa
+			left OUTER JOIN WS_CUSTOM_CODE bb 
+			ON aa.OWNER = bb.C_NM
+		ORDER BY owner
+				
+	</select>
+	
+	<select id="isBizDay" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT count(1) as bizday_yn
+		FROM WS_CAL
+		WHERE CAL_YMD = #today#
+		AND CAL_CD = #cal_cd#		
+	</select>
+	<select id="userGroupAgentList" resultClass="CommonBean" parameterClass="java.util.Map">
+		
+		select 
+			 t1.user_nm,
+			 t1.user_cd,
+			 t1.user_id,
+			 t2.agent_name,
+			 t4.owner AS c_etc_3	
+		from ws_user t1, ws_group_agent t2, WS_CUSTOM_CODE t3, ws_group_agent_owner t4
+		where 1=1
+		and t1.group_cd = t2.group_cd
+		and t2.agent_name = t3.c_cd
+		AND t2.agent_name = t4.agent_name
+		AND t1.group_cd = t4.group_cd
+		and t1.del_yn='N'
+		and t2.del_yn='N'
+		and t1.user_cd = #ss_user_cd#
+		
+		union				 
+			 
+		select 
+			 t1.user_nm,
+			 t1.user_cd,
+			 t1.user_id,
+			 t2.agent_name,
+			 t4.owner AS c_etc_3	
+		from ws_user t1, ws_user_agent t2, WS_CUSTOM_CODE t3, ws_user_agent_owner t4
+		where 1=1
+		and t1.user_cd = t2.user_cd
+		and t2.agent_name = t3.c_cd
+		AND t2.agent_name = t4.agent_name
+		AND t1.user_cd = t4.user_cd
+		and t1.del_yn='N'
+		and t2.del_yn='N'
+		and t1.user_cd = #ss_user_cd#
+		
+	</select>
+	
+	<select id="dirList" resultClass="CommonBean" parameterClass="java.util.Map">
+	
+		SELECT 
+			dir_common_cd
+			,dir_nm
+		FROM ws_dir_common
+		order by dir_common_cd
+	</select>
+	
+	<select id="server_dirList" resultClass="CommonBean" parameterClass="java.util.Map">
+	select * from(
+		SELECT 
+			dir_agent_cd
+			,agent_name as hostname
+			,dir_nm
+		FROM WS_DIR_AGENT 
+		WHERE 1=1
+		<isNotEmpty property="hostname">
+			AND agent_name = #hostname#
+		</isNotEmpty>
+		)TT
+		order by dir_agent_cd
+	</select>
+	
+	<select id="group_dirList" resultClass="CommonBean" parameterClass="java.util.Map">
+	select * from(
+		SELECT 
+			dir_group_cd
+			,group_cd
+			,dir_nm
+		FROM WS_DIR_group
+		WHERE 1=1
+		<isNotEmpty property="group_cd">
+			AND group_cd = #group_cd#
+		</isNotEmpty>
+		)TT
+		order by dir_group_cd
+	</select>
+	<select id="user_group_dirList" resultClass="CommonBean" parameterClass="java.util.Map">
+	
+		SELECT 
+			group_user_dir_cd
+			,user_cd
+			,group_cd
+			,dir_nm
+		FROM ws_group_user_agent_path
+		WHERE 1=1
+		<isNotEmpty property="group_cd">
+			AND group_cd = #group_cd#
+		</isNotEmpty>
+		<isNotEmpty property="user_cd">
+			AND user_cd = #user_cd#
+		</isNotEmpty>
+		order by dir_nm
+	</select>
+	<select id="userMappingServerList" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT * 
+		  FROM (
+			SELECT C_CD, C_NM, C_ETC_1, C_ETC_2, 
+       			   LISTAGG(C_ETC_3, ',') WITHIN group(order BY C_ETC_3) OVER(PARTITION BY c_cd) AS C_ETC_3,
+       			   C_ETC_4, C_ETC_5, C_ETC_6, C_ETC_7, C_ETC_8, agt_port_ft,C_ETC_92
+		  	  FROM ( 
+				SELECT b.C_CD 
+					  ,b.C_NM 
+					  ,b.C_ETC_1 
+					  ,b.C_ETC_2
+					  ,LISTAGG(c.owner, ',') WITHIN group(order BY c.owner) OVER(PARTITION BY c_cd) AS C_ETC_3         
+					  ,b.C_ETC_4
+					  ,b.C_ETC_5
+					  ,b.C_ETC_6
+					  ,b.C_ETC_7
+					  ,b.C_ETC_8
+					  ,b.C_ETC_92
+					  ,(SELECT agt_port_ft FROM WS_AGENT_PREVIEW WHERE hostname = b.c_cd and agt_mac = b.c_etc_93) AS agt_port_ft 
+				FROM WS_USER u
+					,WS_USER_AGENT a
+				    ,WS_CUSTOM_CODE b
+				    ,ws_user_agent_owner c
+				    <isNotEmpty property="cronYn">
+				    	,(SELECT DISTINCT cron_data.HOST_NAME, REGEXP_SUBSTR(cron_data.c_etc_7, '[^,]+', 1, Level) AS c_etc_7 	
+					  	  FROM (
+						        SELECT HOST_NAME, REGEXP_REPLACE(LISTAGG(OWNER,',') WITHIN GROUP (ORDER BY OWNER), '([^,]+)(,\1)*(,|$$)', '\1\3')  AS C_ETC_7
+						        FROM WS_CRONTAB_INFO 
+						        GROUP BY HOST_NAME) cron_data
+					      CONNECT BY LEVEL <![CDATA[<=]]> REGEXP_COUNT(cron_data.c_etc_7, '[^,]+'))d 
+				    </isNotEmpty>
+				WHERE 1=1
+				and u.user_cd = a.user_cd
+				AND a.agent_name = c.agent_name
+				AND u.user_cd = c.user_cd
+			
+				<isNotEmpty property="user_cd"> 
+					and	  a.USER_CD = #user_cd#
+					and   b.use_yn = 'Y'
+				</isNotEmpty>
+			
+				AND   a.AGENT_NAME = b.C_CD
+				AND   b.del_yn = 'N'
+				AND   a.del_yn = 'N'
+			
+				<isNotEmpty property="a_user_cd">
+					and a.USER_CD = #a_user_cd#
+				</isNotEmpty>
+				 
+				<isNotEmpty property="s_value">
+					<isEqual prepend="and" property="s_combo" compareValue="c_cd">
+						b.c_cd like '%'||#s_value#||'%'
+					</isEqual>
+					<isEqual prepend="and" property="s_combo" compareValue="c_nm">
+						b.c_nm like '%'||#s_value#||'%'
+					</isEqual>
+				</isNotEmpty>
+				
+				<isNotEmpty property="cronYn">
+<!-- 					AND b.c_cd = d.host_name -->
+					AND a.agent_name = d.host_name
+					AND c.owner = d.c_etc_7
+				</isNotEmpty>
+		
+				UNION ALL
+				
+				SELECT b.C_CD 
+					  ,b.C_NM 
+					  ,b.C_ETC_1 
+					  ,b.C_ETC_2
+					  ,LISTAGG(c.owner, ',') WITHIN group(order BY c.owner) OVER(PARTITION BY c_cd) AS C_ETC_3
+					  ,b.C_ETC_4
+					  ,b.C_ETC_5
+					  ,b.C_ETC_6
+					  ,b.C_ETC_7
+					  ,b.C_ETC_8
+					  ,b.C_ETC_92
+					  ,(SELECT agt_port_ft FROM WS_AGENT_PREVIEW WHERE hostname = b.c_cd and agt_mac = b.c_etc_93) AS agt_port_ft 
+				FROM WS_USER u
+					,ws_group_agent a
+				    ,WS_CUSTOM_CODE b
+				    ,ws_group_agent_owner c
+				    <isNotEmpty property="cronYn">
+				    	,(SELECT DISTINCT cron_data.HOST_NAME, REGEXP_SUBSTR(cron_data.c_etc_7, '[^,]+', 1, Level) AS c_etc_7 	
+					  	  FROM (
+						        SELECT HOST_NAME, REGEXP_REPLACE(LISTAGG(OWNER,',') WITHIN GROUP (ORDER BY OWNER), '([^,]+)(,\1)*(,|$$)', '\1\3')  AS C_ETC_7
+						        FROM WS_CRONTAB_INFO 
+						        GROUP BY HOST_NAME) cron_data
+					      CONNECT BY LEVEL <![CDATA[<=]]> REGEXP_COUNT(cron_data.c_etc_7, '[^,]+'))d 
+				    </isNotEmpty> 
+				WHERE 1=1
+				
+				<isNotEmpty property="job_work_groupCd">
+					AND a.group_cd = #job_work_groupCd#
+				</isNotEmpty>
+				
+				and	INSTR(',' || NVL(u.GROUP_cd, '') || ',', ',' || a.GROUP_cd || ',') > 0
+				and	INSTR(',' || NVL(u.GROUP_cd, '') || ',', ',' || c.GROUP_cd || ',') > 0
+				
+				<isNotEmpty property="user_cd"> 
+					and	  u.USER_CD = #user_cd#
+					and   b.use_yn = 'Y'
+				</isNotEmpty>
+				
+			    AND a.agent_name = c.agent_name
+				AND   a.AGENT_NAME = b.C_CD
+				AND   b.del_yn = 'N'
+				AND   a.del_yn = 'N'
+			
+				<isNotEmpty property="a_user_cd">
+					and u.USER_CD = #a_user_cd#
+				</isNotEmpty>
+				 
+				<isNotEmpty property="s_value">
+					<isEqual prepend="and" property="s_combo" compareValue="c_cd">
+						b.c_cd like '%'||#s_value#||'%'
+					</isEqual>
+					<isEqual prepend="and" property="s_combo" compareValue="c_nm">
+						b.c_nm like '%'||#s_value#||'%'
+					</isEqual>
+				</isNotEmpty>
+				
+				<isNotEmpty property="cronYn">
+<!-- 					AND b.c_cd = d.host_name -->
+					AND a.agent_name = d.host_name
+					AND c.owner = d.c_etc_7
+				</isNotEmpty>
+				
+				)
+		
+			group by C_CD, C_NM, C_ETC_1, C_ETC_2, C_ETC_3, C_ETC_4, C_ETC_5, C_ETC_6, C_ETC_7, C_ETC_8, agt_port_ft, C_ETC_92
+			order by C_CD, C_NM
+        )
+        group by C_CD, C_NM, C_ETC_1, C_ETC_2, C_ETC_3, C_ETC_4, C_ETC_5, C_ETC_6, C_ETC_7, C_ETC_8, agt_port_ft, C_ETC_92
+		order by C_CD, C_NM
+	</select>
+	
+	<select id="userMappingServerList2" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT * 
+		  FROM (
+			SELECT C_CD, C_NM, C_ETC_1, C_ETC_2, 
+       			   LISTAGG(C_ETC_3, ',') WITHIN group(order BY C_ETC_3) OVER(PARTITION BY c_cd) AS C_ETC_3,
+       			   C_ETC_4, C_ETC_5, C_ETC_6, C_ETC_7, C_ETC_8, agt_port_ft
+		  	  FROM ( 
+				SELECT b.C_CD 
+					  ,b.C_NM 
+					  ,b.C_ETC_1 
+					  ,b.C_ETC_2
+					  ,LISTAGG(c.owner, ',') WITHIN group(order BY c.owner) OVER(PARTITION BY c_cd) AS C_ETC_3         
+					  ,b.C_ETC_4
+					  ,b.C_ETC_5
+					  ,b.C_ETC_6
+					  ,b.C_ETC_7
+					  ,b.C_ETC_8
+					  ,b.C_ETC_92
+					  ,(SELECT agt_port_ft FROM WS_AGENT_PREVIEW WHERE hostname = b.c_cd and agt_mac = b.c_etc_93) AS agt_port_ft 
+				FROM WS_USER u
+					,WS_USER_AGENT a
+				    ,WS_CUSTOM_CODE b
+				    ,ws_user_agent_owner c 
+				WHERE 1=1
+				and u.user_cd = a.user_cd
+				AND a.agent_name = c.agent_name
+				AND u.user_cd = c.user_cd
+			
+				<isNotEmpty property="user_cd"> 
+					and	  a.USER_CD = #user_cd#
+					and   b.use_yn = 'Y'
+				</isNotEmpty>
+			
+				AND   a.AGENT_NAME = b.C_CD
+				AND   b.del_yn = 'N'
+			
+				<isNotEmpty property="a_user_cd">
+					and a.USER_CD = #a_user_cd#
+				</isNotEmpty>
+				 
+				<isNotEmpty property="s_value">
+					<isEqual prepend="and" property="s_combo" compareValue="c_cd">
+						b.c_cd like '%'||#s_value#||'%'
+					</isEqual>
+					<isEqual prepend="and" property="s_combo" compareValue="c_nm">
+						b.c_nm like '%'||#s_value#||'%'
+					</isEqual>
+				</isNotEmpty>
+				)
+		
+			group by C_CD, C_NM, C_ETC_1, C_ETC_2, C_ETC_3, C_ETC_4, C_ETC_5, C_ETC_6, C_ETC_7, C_ETC_8, agt_port_ft
+			order by C_CD, C_NM
+        )
+        group by C_CD, C_NM, C_ETC_1, C_ETC_2, C_ETC_3, C_ETC_4, C_ETC_5, C_ETC_6, C_ETC_7, C_ETC_8, agt_port_ft
+		order by C_CD, C_NM
+	</select>
+	
+	<select id="userMappingServerList3" resultClass="CommonBean" parameterClass="java.util.Map">
+		SELECT * FROM(
+			SELECT a.GROUP_CD 
+				  ,b.C_CD 
+				  ,b.C_NM 
+				  ,b.C_ETC_1 
+				  ,b.C_ETC_2
+				  ,b.C_ETC_3
+				  ,b.C_ETC_4
+				  ,b.C_ETC_5
+				  ,b.C_ETC_6
+				  ,b.C_ETC_7
+				  ,b.C_ETC_9
+				  ,(SELECT count(1) FROM WS_GROUP_AGENT_OWNER WHERE AGENT_NAME = b.c_cd AND GROUP_CD = a.GROUP_CD) as accountCnt
+				  ,u.user_cd as c_user_cd
+				  ,u.user_nm as c_user_nm
+				  ,u.dept_nm as dept_nm
+				  ,u.duty_nm as duty_nm
+					
+				  ,u1.user_cd as c_user_cd_1
+				  ,u1.user_nm as c_user_nm_1
+				  ,u1.dept_nm as dept_nm_1
+				  ,u1.duty_nm as duty_nm_1
+					
+				  ,u2.user_cd as c_user_cd_2
+				  ,u2.user_nm as c_user_nm_2
+				  ,u2.dept_nm as dept_nm_2
+				  ,u2.duty_nm as duty_nm_2
+					
+				  ,u3.user_cd as c_user_cd_3
+			      ,u3.user_nm as c_user_nm_3
+				  ,u3.dept_nm as dept_nm_3
+				  ,u3.duty_nm as duty_nm_3
+				  ,t1.system_gb_nm as system_gb_nm
+			FROM WS_GROUP_AGENT a
+			    ,WS_CUSTOM_CODE b
+			    left outer join wsv_user u on u.user_cd = b.c_user_cd
+				left outer join wsv_user u1 on u1.user_cd = b.c_user_cd_1
+				left outer join wsv_user u2 on u2.user_cd = b.c_user_cd_2
+				left outer join wsv_user u3 on u3.user_cd = b.c_user_cd_3
+				left outer join ws_system_gb t1 on t1.system_gb_id  = b.c_etc_5  
+			WHERE 1=1
+			AND   a.AGENT_NAME = b.C_CD
+			AND   a.del_yn = 'N'
+			AND   b.del_yn = 'N'
+			AND   b.use_yn = 'Y'
+			
+			<isNotEmpty property="s_group_cd">
+				and	  a.GROUP_CD = #s_group_cd#
+			</isNotEmpty>
+		order by b.C_CD
+		) TTTT
+	</select>
+	
+	<select id="defJobIdChk" resultClass="java.lang.String" parameterClass="java.util.Map">
+		select job_id
+		from ws_job_info
+		where 1=1
+		<isNotEmpty property="job_id">
+			and job_id = #job_id#
+		</isNotEmpty>
+		<isNotEmpty property="job_ids">
+			and job_id in (
+				<iterate open="" conjunction="," close="" property="job_ids">
+					#job_ids[]#
+				</iterate>
+				)
+		</isNotEmpty>
+		and del_yn = 'N'
+	</select>
+	
+	<select id="crontab_info" resultClass="CommonBean" parameterClass="java.util.Map">
+	SELECT
+		a.CRON_CD,
+		b.SYSTEM_GB_NM,
+		a.HOST_NAME,
+		a.OS,
+		a.IP, 
+		a.OWNER ,
+		a.MINUTES ,
+		a.HOURS ,
+		a.DAYS ,
+		a.MONTHS ,
+		a.DAYOFWEEK ,
+		a.COMMAND 
+	FROM WS_CRONTAB_INFO a
+		,WS_SYSTEM_GB b
+		
+		<isNotNull property="ss_user_gb">
+			<isNotEqual property="ss_user_gb" compareValue="99">
+			   ,( 
+				SELECT b.AGENT_NAME , b.OWNER 
+				FROM WS_USER_AGENT a, WS_USER_AGENT_OWNER b
+				WHERE 1=1
+				AND a.user_cd = #ss_user_cd#
+				AND a.user_cd = b.USER_CD
+				AND a.AGENT_NAME = b.AGENT_NAME
+				AND a.DEL_YN = 'N'
+				
+				UNION ALL
+				
+				SELECT b.AGENT_NAME , b.OWNER  
+				FROM WS_GROUP_AGENT a, WS_GROUP_AGENT_OWNER b
+				WHERE 1=1
+				AND a.GROUP_CD = #ss_group_cd#
+				AND a.GROUP_CD = b.GROUP_CD 
+				AND a.AGENT_NAME = b.AGENT_NAME
+				AND a.DEL_YN = 'N'
+				)b
+			</isNotEqual>
+		</isNotNull>
+		
+	WHERE 1=1
+	
+	<isNotEmpty property="s_c_cd">
+		and a.HOST_NAME = #s_c_cd#
+	</isNotEmpty>
+	
+	<isNotEmpty property="s_cmd_owner">
+		and a.OWNER = #s_cmd_owner#
+	</isNotEmpty>
+	
+	<isNotEmpty property="cron_cds">
+		and a.CRON_CD
+		<iterate prepend="IN" property="cron_cds" open="(" close=")" conjunction=",">
+		#cron_cds[]#
+		</iterate>
+	</isNotEmpty>
+	
+	<isNotEqual property="ss_user_gb" compareValue="99">
+		and (a.host_name = b.agent_name AND a.owner = b.owner)
+	</isNotEqual>
+	
+	AND b.SYSTEM_GB_ID = (SELECT c_etc_5 FROM WS_CUSTOM_CODE WHERE C_GB = 'CMD_NODE' AND c_cd = a.HOST_NAME AND DEL_YN='N')
+	
+	ORDER BY a.system_gb_nm, a.host_name, a.owner
+	
+	</select>
+	
+	<select id="aginfoPreviewCnt" resultClass="CommonBean" parameterClass="java.util.Map">
+			select * 
+			from ws_agent_preview
+			where 1=1 
+			and hostname = #host_name#
+			and agt_ip = #agt_ip# 
+   </select>
+   
+   <select id="getGroupNm" resultClass="string" parameterClass="java.util.Map">
+   		SELECT EZJ.getGroupNm(#s_group_cd#) AS group_nm
+	    FROM dual
+   </select>
+	
+</sqlMap>
+

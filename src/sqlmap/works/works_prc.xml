@@ -1,0 +1,1911 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE sqlMap
+	PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN"
+	"http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="WORKS_PRC">
+	
+	<!-- spUserPrc -->
+	<parameterMap id="spUserPrcMap" class="java.util.Map">
+		<parameter property="r_code" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_id" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_pw" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_nm" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="user_gb" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_email" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_hp" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_phone" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="dept_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="duty_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="menu_m_auth" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="menu_b_auth" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="proxy_approval_yn" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="proxy_approval_user_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="file_max_mb" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="allow_user_ip" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="group_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="agent_name" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="proxy_approval_from" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="proxy_approval_to" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ft_fb_word" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="fb_cmd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="remote_remove_yn"	 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+	</parameterMap>
+	<procedure id="spUserPrc" parameterMap="spUserPrcMap">
+		{ call SP_WS_USER_PRC( 
+								?,?,?,?
+								,?,?,?,?,?
+							  	,?,?,?,?,? 
+							  	,?,?,?,?,?
+							  	,?,?,?,?,? 
+							  	,?,?,?,?,?
+							  	,?
+		) }
+	</procedure>
+	
+	<!-- spDeptPrc -->
+	<parameterMap id="spDeptPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="dept_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="dept_nm" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sort" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spDeptPrc" parameterMap="spDeptPrcMap">
+		{ call SP_WS_DEPT_PRC( ?,?,?,?
+							,?,?,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spGroupPrc -->
+	<parameterMap id="spGroupPrcMap" class="java.util.Map">
+		<parameter property="r_code" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="group_cd" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="group_nm" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="group_desc" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ft_fb_word" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="fb_cmd" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ipl_sms_yn" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sort" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="agent_name"		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="owner"				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="remote_remove_yn"	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd"			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="error_sms_yn" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		
+	</parameterMap>
+	<procedure id="spGroupPrc" parameterMap="spGroupPrcMap">
+		{ call SP_WS_GROUP_PRC( ?,?,?,?
+							   ,?,?,?,?
+							   ,?,?,?,?
+							   ,?,?,?,?
+							   ,?,?,?
+		) }
+	</procedure>
+	
+	<!-- spDutyPrc -->
+	<parameterMap id="spDutyPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="duty_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="duty_nm" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sort" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spDutyPrc" parameterMap="spDutyPrcMap">
+		{ call SP_WS_DUTY_PRC( ?,?,?,?
+							,?,?,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spUserMsgPrc -->
+	<parameterMap id="spUserMsgPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_msg_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_msg_ymd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spUserMsgPrc" parameterMap="spUserMsgPrcMap">
+		{ call SP_WS_USER_MSG_PRC( ?,?,?,?
+							,?,?,?,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spCustomCodePrc -->
+	<parameterMap id="spCustomCodePrcMap" class="java.util.Map">
+		<parameter property="r_code" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="c_gb" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="c_cd" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="c_nm" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="c_etc_1" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="c_etc_2" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="c_etc_3" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="c_etc_4" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="c_etc_5" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="c_etc_6" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="c_etc_7" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="c_etc_8" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="c_etc_9" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="c_etc_91" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="c_etc_92" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="c_etc_93" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="c_user_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sort" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="group_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" /> 
+		<parameter property="dept_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="owner" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="hostname" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="c_cd_u" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+	</parameterMap>
+	<procedure id="spCustomCodePrc" parameterMap="spCustomCodePrcMap">
+		{ call SP_WS_CUSTOM_CODE_PRC( ?,?,?,?,?       ,?,?,?,?,?
+									 ,?,?,?,?,?		  ,?,?,?,?,?
+									 ,?,?,?,?,?       ,?,?,?,?
+		) }
+	</procedure>
+	
+	<!-- spCalDatePrc -->
+	<parameterMap id="spCalDatePrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cal_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cal_y" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cal_ymds" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="m_cal_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="cal_month" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cal_week" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cal_day" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spCalDatePrc" parameterMap="spCalDatePrcMap">
+		{ call SP_WS_CAL_DATE_PRC( ?,?,?,?
+							,?,?,?,?,? ,?,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spMBoardCodeMPrc -->
+	<parameterMap id="spMBoardCodeMPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="mboard_gb" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="m_code_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="m_code_nm" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sort" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="use_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spMBoardCodeMPrc" parameterMap="spMBoardCodeMPrcMap">
+		{ call SP_WS_MBOARD_CODE_M_PRC( ?,?,?,?
+							,?,?,?,?,? ,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spMBoardCodeBPrc -->
+	<parameterMap id="spMBoardCodeBPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="b_code_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="b_code_nm" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="m_code_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="admin_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="html_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="file_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sort" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="use_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spMBoardCodeBPrc" parameterMap="spMBoardCodeBPrcMap">
+		{ call SP_WS_MBOARD_CODE_B_PRC( ?,?,?,?
+							,?,?,?,?,? ,?,?,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spTopMenuPrc -->
+	<parameterMap id="spTopMenuPrcMap" class="java.util.Map">
+		<parameter property="r_code" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="menu_id"	 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="menu_m_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="menu_m_nm" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sort" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="use_yn" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="admin_yn" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="error_sms_yn"	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spTopMenuPrc" parameterMap="spTopMenuPrcMap">
+		{ call SP_WS_TOP_MENU_PRC( 	?,?,?,?
+									,?,?,?,?,?
+									,?,?,?,?,?
+		) }
+	</procedure>
+	
+	<!-- spSubMenuPrc -->
+	<parameterMap id="spSubMenuPrcMap" class="java.util.Map">
+		<parameter property="r_code" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="menu_b_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="menu_b_nm" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="menu_m_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="menu_link" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sort" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="use_yn" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spSubMenuPrc" parameterMap="spSubMenuPrcMap">
+		{ call SP_WS_SUB_MENU_PRC( ?,?,?,?,?   ,?,?,?,?,?,
+								   ?,?,?
+		) }
+	</procedure>
+	
+	<!-- spSystemMenuPrc -->
+	<parameterMap id="spSystemMenuPrc" class="java.util.Map">
+		<parameter property="r_code" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="system_gb_id"		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="system_gb_id_udt"	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="system_gb_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="system_gb_nm" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sort" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="use_yn" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spSystemMenuPrc" parameterMap="spSystemMenuPrc">
+		{ call SP_WS_SYSTEM_GB_PRC( 	?,?,?,?
+									,?,?,?,?,?,?
+									,?,?,?
+		) }
+	</procedure>
+	
+	<!-- spWorkMenuPrc -->
+	<parameterMap id="spWorkMenuPrc" class="java.util.Map">
+		<parameter property="r_code" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="work_gb_id"		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="work_gb_id_udt"	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="work_gb_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="work_gb_nm" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sort" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="use_yn" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spWorkMenuPrc" parameterMap="spWorkMenuPrc">
+		{ call SP_WS_WORK_GB_PRC( 	?,?,?,?
+									,?,?,?,?,?,?
+									,?,?,?
+		) }
+	</procedure>
+	
+	<!-- spMBoardFilePrc -->
+	<parameterMap id="spMBoardFilePrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="b_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="b_file_seq" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="b_file_ym" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="b_file_nm" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="b_file_nm_org" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spMBoardFilePrc" parameterMap="spMBoardFilePrcMap">
+		{ call SP_WS_MBOARD_FILE_PRC( ?,?,?,?
+							,?,?,?,?,? ,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spMBoardPrc -->
+	<parameterMap id="spMBoardPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="b_code_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="b_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="b_title" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="pop_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spMBoardPrc" parameterMap="spMBoardPrcMap">
+		{ call SP_WS_MBOARD_PRC( ?,?,?,?
+							,?,?,?,?,?
+							,?,?
+		) }
+	</procedure>	
+	
+	<!-- spApprovalLineConfPrc -->
+	<parameterMap id="spApprovalLineConfPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="approval_line_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="approval_line_nm" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spApprovalLineConfPrc" parameterMap="spApprovalLineConfPrcMap">
+		{ call SP_WS_APPROVAL_LINE_CONF_PRC( ?,?,?,?
+							,?,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spApprovalLineConfUserPrc -->
+	<parameterMap id="spApprovalLineConfUserPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="approval_line_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="approval_seq" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="approval_user_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="approval_order" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="approval_gb" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spApprovalLineConfUserPrc" parameterMap="spApprovalLineConfUserPrcMap">
+		{ call SP_WS_APPROVAL_LINE_CONF_USER( ?,?,?,?
+							,?,?,?,?,? ,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spDocPrc -->
+	<parameterMap id="spDocPrcMap" class="java.util.Map">
+		<parameter property="r_code" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="doc_cd" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="doc_title" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="doc_content" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="doc_gb" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="doc_etc_1" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="doc_etc_2" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="doc_etc_3" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="doc_etc_4" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="doc_etc_5" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="doc_etc_6" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sr_id" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sr_title" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="doc_state" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="approval_line_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="workHour_yn" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="chk_forbid" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sgb" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spDocPrc" parameterMap="spDocPrcMap">
+		{ call SP_WS_DOC_PRC( ?,?,?,?,?   ,?,?,?,?,?,
+							  ?,?,?,?,?	  ,?,?,?,?,?,
+							  ?,?,?,?
+		) }
+	</procedure>
+	
+	<!-- spDocApprovalPrc -->
+	<parameterMap id="spDocApprovalPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="doc_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="approval_seq" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="approval_state" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="approval_comment" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spDocApprovalPrc" parameterMap="spDocApprovalPrcMap">
+		{ call SP_WS_DOC_APPROVAL_PRC( ?,?,?,?
+							,?,?,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spMetaDbPrc -->
+	<parameterMap id="spMetaDbPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="db_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="db_nm" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="db_gb" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="db_remarks" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="db_url" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="db_port" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="db_inst" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="db_user_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="db_user_pw" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="db_charset" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spMetaDbPrc" parameterMap="spMetaDbPrcMap">
+		{ call SP_WS_META_DB_PRC( ?,?,?,?
+							,?,?,?,?,? ,?,?,?,?,?
+							,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- 작업정보등록 -->
+	<!-- spDefJobPrc -->
+	<parameterMap id="spDefJobPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ver_seq" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_kind" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_work" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="job_grp" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_nm" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_desc" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_desc" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_class" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="max_wait" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cal_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sched_ymd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sched_time_h" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sched_time_m" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="sched_time_to_h" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sched_time_to_m" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="crs_time_h" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="crs_time_m" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cri_time_h" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="cri_time_m" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="max_time_sec" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_gb" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cmd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cmd_param" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="cmd_path" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cmd_node" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cmd_owner" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="str_input" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="str_suc" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="str_err" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cyclic_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cyclic_start_gb" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cyclic_min" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cyclic_cnt" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="cyclic_stop_ret" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="confirm_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="doc_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ctm_cond_nm" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="udt_all" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="doc_job_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="success_sms_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="dept_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_gb" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="group_nm" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="udt_job_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		
+	</parameterMap>
+	<procedure id="spDefJobPrc" parameterMap="spDefJobPrcMap">
+		{ call SP_WS_DEF_JOB_PRC( ?,?,?,?
+							,?,?,?,?,? ,?,?,?,?,?
+							,?,?,?,?,? ,?,?,?,?,?
+							,?,?,?,?,? ,?,?,?,?,?
+							,?,?,?,?,? ,?,?,?,?,?
+							,?,?,?,?,? ,?,?,? 
+							
+		) }
+	</procedure>
+	
+	<!-- spDefJobLkPrc -->
+	<parameterMap id="spDefJobLkPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="in_job_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="in_opt" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="in_ret" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+			
+		<parameter property="doc_job_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ver_seq" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spDefJobLkPrc" parameterMap="spDefJobLkPrcMap">
+		{ call SP_WS_DEF_JOB_LK_PRC( ?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?
+		) }
+	</procedure>
+	
+	<!-- spActJobPrc -->
+	<parameterMap id="spActJobPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="order_ymd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sched_time_h" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sched_time_m" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="sched_time_to_h" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sched_time_to_m" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="crs_time_h" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="crs_time_m" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cri_time_h" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="cri_time_m" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="max_time_sec" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_gb" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cmd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cmd_param" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="cmd_path" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cmd_node" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cmd_owner" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="str_input" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="str_suc" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="str_err" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cyclic_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cyclic_start_gb" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cyclic_min" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cyclic_cnt" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="cyclic_stop_ret" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ctm_cond_nm" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="udt_all" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+			
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spActJobPrc" parameterMap="spActJobPrcMap">
+		{ call SP_WS_ACT_JOB_PRC( ?,?,?,?
+							,?,?,?,?,? ,?,?,?,?,?
+							,?,?,?,?,? ,?,?,?,?,?
+							,?,?,?,?,? ,?,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spActJobLkPrc -->
+	<parameterMap id="spActJobLkPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="order_ymd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="in_job_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="in_opt" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="in_ret" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+			
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spActJobLkPrc" parameterMap="spActJobLkPrcMap">
+		{ call SP_WS_ACT_JOB_LK_PRC( ?,?,?,?
+							,?,?,?,?,? ,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spDefJobOrderPrc -->
+	<parameterMap id="spDefJobOrderPrcMap" class="java.util.Map">
+		<parameter property="r_code" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="order_ymd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_id" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="max_day" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="approval_order_yn" javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="hold_yn" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="order_ymd_r" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="sm_cmd" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+			
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spDefJobOrderPrc" parameterMap="spDefJobOrderPrcMap">
+		{ call SP_WS_DEF_JOB_ORDER_PRC( ?,?,?,?
+							,?,?,?,?,? ,?,? ,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spDefJobUdtUserPrc -->
+	<parameterMap id="spDefJobUdtUserPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ver_seq" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="udt_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sms_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="email_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="msg_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="udt_yn_1" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd_1" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sms_yn_1" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="email_yn_1" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="msg_yn_1" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="udt_yn_2" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd_2" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sms_yn_2" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="email_yn_2" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="msg_yn_2" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="udt_yn_3" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd_3" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sms_yn_3" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="email_yn_3" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="msg_yn_3" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="udt_yn_4" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="udt_yn_5" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="dept_nm" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_gb" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="group_nm" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+			
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spDefJobUdtUserPrc" parameterMap="spDefJobUdtUserPrcMap">
+		{ call SP_WS_DEF_JOB_UDT_USER_PRC( ?,?,?,?
+							,?,?,?
+							,?,?,?,?,? ,?,?,?,?,?
+							,?,?,?,?,? ,?,?,?,?,?
+							,?,?,?,?,? ,?,?
+		) }
+	</procedure>
+	<!-- spDefJobUdtUserCtmPrc -->
+	<parameterMap id="spDefJobUdtUserCtmPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="data_center" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_name" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ver_seq" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="udt_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sms_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="email_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="msg_yn" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="udt_yn_1" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd_1" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sms_yn_1" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="email_yn_1" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="msg_yn_1" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="udt_yn_2" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd_2" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sms_yn_2" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="email_yn_2" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="msg_yn_2" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="udt_yn_3" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd_3" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sms_yn_3" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="email_yn_3" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="msg_yn_3" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+			
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spDefJobUdtUserCtmPrc" parameterMap="spDefJobUdtUserCtmPrcMap">
+		{ call SP_CTM_DEF_JOB_UDT_USER_PRC( ?,?,?,?
+							,?,?,?,?
+							,?,?,?,?,? ,?,?,?,?,?
+							,?,?,?,?,? ,?,?,?,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	
+	<!-- spActJobActPrc -->
+	<parameterMap id="spActJobActPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="order_ymd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="run_cnt" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_status" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="start_date" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="end_date" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cmd_node_r" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+			
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spActJobActPrc" parameterMap="spActJobActPrcMap">
+		{ call SP_WS_ACT_JOB_ACT_PRC( ?,?,?,?
+							,?,?,?,?,? ,?,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spActJobAlarmPrc -->
+	<parameterMap id="spActJobAlarmPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="order_ymd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="log_seq" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_act" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="err_gb" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_cd" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_content" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_pgm" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_ymd" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="err_time_h" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_time_m" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_new_yn" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_user_cd" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="doc_cd" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+			
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spActJobAlarmPrc" parameterMap="spActJobAlarmPrcMap">
+		{ call SP_WS_ACT_JOB_ALARM_U_PRC( ?,?,?,?
+							,?,?,?,?,? ,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spActJobAlarmCtmPrc -->
+	<parameterMap id="spActJobAlarmCtmPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="data_center" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="order_ymd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="order_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="log_seq" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="job_name" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_act" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_gb" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_cd" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_content" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="err_pgm" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_ymd" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_time_h" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_time_m" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_new_yn" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="err_user_cd" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="doc_cd" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+			
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spActJobAlarmCtmPrc" parameterMap="spActJobAlarmCtmPrcMap">
+		{ call SP_CTM_ACT_JOB_ALARM_U_PRC( ?,?,?,?
+							,?,?,?,?,? ,?,?,?,?,?
+							,?,?,?,?,? ,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spChkNodeItemPrc -->
+	<parameterMap id="spChkNodeItemPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="order_ymd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="run_cnt" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="chk_yn" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="chk_content" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+			
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spChkNodeItemPrc" parameterMap="spChkNodeItemPrcMap">
+		{ call SP_WS_CHK_NODE_ITEM_PRC( ?,?,?,?
+							,?,?,?,? ,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spPlanDefLkPrc -->
+	<parameterMap id="spPlanDefLkPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_kind" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="plan" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="plan_pt" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cmd_node" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="job_grp" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="in_cmd_node" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="in_job_grp" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="add_sort" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="or_grp" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+			
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spPlanDefLkPrc" parameterMap="spPlanDefLkPrcMap">
+		{ call SP_WS_PLAN_DEF_LK_PRC( ?,?,?,?
+							,?,?,?,?,? ,?,?,?,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spPlanActPrc -->
+	<parameterMap id="spPlanActPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_kind" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="order_ymd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="plan" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="plan_pt" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="cmd_node" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_grp" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+			
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spPlanActPrc" parameterMap="spPlanActPrcMap">
+		{ call SP_WS_PLAN_ACT_PRC( ?,?,?,?
+							,?,?,?,?,? ,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spKMScriptPrc -->
+	<parameterMap id="spKMScriptPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sc_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sc_nm" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sc_desc" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sc_grp_m" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="sc_grp_s" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="os_gb" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spKMScriptPrc" parameterMap="spKMScriptPrcMap">
+		{ call SP_WS_KM_SCRIPT_PRC( ?,?,?,?
+							,?,?,?,?,? ,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spKMScriptBvPrc -->
+	<parameterMap id="spKMScriptBvPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sc_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sc_bv" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sc_bv_enc" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spKMScriptBvPrc" parameterMap="spKMScriptBvPrcMap">
+		{ call SP_WS_KM_SCRIPT_BV_PRC( ?,?,?,?
+							,?,?,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spDrFlowPrc -->
+	<parameterMap id="spDrFlowPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="fl_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="fl_desc" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="fl_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="order_ymd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="msg_date" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spDrFlowPrc" parameterMap="spDrFlowPrcMap">
+		{ call SP_WS_DR_FLOW_PRC( ?,?,?,?
+							,?,?,?,?,? ,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spJobMemoPrc -->
+	<parameterMap id="spJobMemoPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_id" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ver_seq" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_memo" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spJobMemoPrc" parameterMap="spJobMemoPrcMap">
+		{ call SP_WS_JOB_MEMO_PRC( ?,?,?,?
+							,?,?,?,?
+							,?,?
+		) }
+	</procedure>
+	<!-- spJobMemoCtmPrc -->
+	<parameterMap id="spJobMemoCtmPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="data_center" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_name" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_memo" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spJobMemoCtmPrc" parameterMap="spJobMemoCtmPrcMap">
+		{ call SP_CTM_JOB_MEMO_PRC( ?,?,?,?
+							,?,?,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spSshOwnerPrc -->
+	<parameterMap id="spSshOwnerPrcMap" class="java.util.Map">
+		<parameter property="r_code" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cmd_node" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cmd_owner" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cmd_owner_pw" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spSshOwnerPrc" parameterMap="spSshOwnerPrcMap">
+		{ call SP_WS_SSH_OWNER_PRC( ?,?,?,?
+							,?,?,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	
+	<!-- CTM -->
+	<parameterMap id="spCtmJobInfoVerDocPrcMap" 				class="java.util.Map">
+		<parameter property="r_code" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 							javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="data_center" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_name" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ver_seq" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sched_table" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="job_desc" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="err_desc" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_class" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sms_yn" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="email_yn" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="msg_yn" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd_1" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sms_yn_1" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="email_yn_1" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="msg_yn_1" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd_2" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sms_yn_2" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="email_yn_2" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="msg_yn_2" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="user_cd_3" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sms_yn_3" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="email_yn_3" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="msg_yn_3" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="doc_cd" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="description" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spCtmJobInfoVerDocPrc"						parameterMap="spCtmJobInfoVerDocPrcMap">
+		{ call SP_CTM_JOB_INFO_VER_DOC_PRC(
+							?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,? 
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spCtmJobDefPrc -->
+	<parameterMap id="spCtmJobDefPrcMap" 					class="java.util.Map">
+		<parameter property="r_code" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="flag" 							javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="data_center" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_name" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ver_seq" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sched_table" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="appl_name" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="group_name" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="description" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="active_from" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="active_till" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="task_type" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="memname" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="mem_lib" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cmd_line" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="author" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="owner" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="priority" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="critical" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="confirm_flag" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cyclic" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cyclic_type" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="cyclic_ind" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cyclic_tolerance" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cyclic_interval" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cyclic_interval_sequence" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cyclic_specific_times" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="cyclic_max_rerun" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="node_id" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="days_and_or" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="days_cal" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="weeks_cal" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="day_str" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="w_day_str" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="dates_str" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="max_wait" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="from_time" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="to_time" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="month_1" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="month_2" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="month_3" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="month_4" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="month_5" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="month_6" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="month_7" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="month_8" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="month_9" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="month_10" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="month_11" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="month_12" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="doc_cd"	 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="appl_type"	 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="appl_form"	 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spCtmJobDefPrc"							parameterMap="spCtmJobDefPrcMap">
+		{ call SP_CTM_JOB_DEF_PRC(
+							?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?
+		) }
+	</procedure>
+	
+	<!-- spCtmJobDefCondIPrc -->
+	<parameterMap id="spCtmJobDefCondIPrcMap" 				class="java.util.Map">
+		<parameter property="r_code" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="flag" 							javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="data_center" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_name" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ver_seq" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="isn_"		 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cond_name" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="odate"		 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="and_or"	 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="parentheses" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spCtmJobDefCondIPrc"						parameterMap="spCtmJobDefCondIPrcMap">
+		{ call SP_CTM_JOB_DEF_COND_I_PRC(
+							?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+		) }
+	</procedure>
+	
+	<!-- spCtmJobDefCondOPrc -->
+	<parameterMap id="spCtmJobDefCondOPrcMap" 				class="java.util.Map">
+		<parameter property="r_code" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="flag" 							javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="data_center" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_name" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ver_seq" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="isn_"		 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cond_name" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="odate"		 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sign"	 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spCtmJobDefCondOPrc"						parameterMap="spCtmJobDefCondOPrcMap">
+		{ call SP_CTM_JOB_DEF_COND_O_PRC(
+							?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?
+		) }
+	</procedure>
+	
+	<!-- spCtmJobDefSetVarPrc -->
+	<parameterMap id="spCtmJobDefSetVarPrcMap" 				class="java.util.Map">
+		<parameter property="r_code" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="flag" 							javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="data_center" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_name" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ver_seq" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="isn_"		 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="var_name"	 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="var_value"	 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spCtmJobDefSetVarPrc"					parameterMap="spCtmJobDefSetVarPrcMap">
+		{ call SP_CTM_JOB_DEF_SET_VAR_PRC(
+							?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?
+		) }
+	</procedure>
+	
+	<!-- spCtmJobDefShoutPrc -->
+	<parameterMap id="spCtmJobDefShoutPrcMap" 				class="java.util.Map">
+		<parameter property="r_code" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="flag" 							javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="data_center" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_name" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ver_seq" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="isn_"		 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="when_cond"	 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="shout_time" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="shout_dest" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="urgency" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="message" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_ip" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spCtmJobDefShoutPrc"						parameterMap="spCtmJobDefShoutPrcMap">
+		{ call SP_CTM_JOB_DEF_SHOUT_PRC(
+							?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?
+		) }
+	</procedure>
+	
+	<!-- spCtmJobDefResQPrc -->
+	<parameterMap id="spCtmJobDefResQPrcMap" 				class="java.util.Map">
+		<parameter property="r_code" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="flag" 							javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="data_center" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_name" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ver_seq" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="isn_"		 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="res_name"	 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="quant" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spCtmJobDefResQPrc"						parameterMap="spCtmJobDefResQPrcMap">
+		{ call SP_CTM_JOB_DEF_RES_Q_PRC(
+							?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?
+		) }
+	</procedure>
+	
+	<!-- spCtmJobDefOnDoPrc -->
+	<parameterMap id="spCtmJobDefOnDoPrcMap" 				class="java.util.Map">
+		<parameter property="r_code" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="flag" 							javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="data_center" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_name" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ver_seq" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="isn_"		 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="if_no" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ondo_type" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="on_stmt" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="on_code" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="do_act" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="shout_dest" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="shout_urgency" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="shout_message" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cond_name" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cond_odate" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cond_sign" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="var_name" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="var_value" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="force_table" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="force_job" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="force_odate" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="output_opt" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="output_parm" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="mail_urgency" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="mail_dest" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="mail_dest_cc" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="mail_subject" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="mail_message" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spCtmJobDefOnDoPrc"						parameterMap="spCtmJobDefOnDoPrcMap">
+		{ call SP_CTM_JOB_DEF_ON_DO_PRC(
+							?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?
+		) }
+	</procedure>
+	
+	<parameterMap id="spCtmJobInfoVerPrcMap" 				class="java.util.Map">
+		<parameter property="r_code" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_ver_seq"						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 							javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="data_center" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_name" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ver_seq" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_desc" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="err_desc" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_class" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sms_yn" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="email_yn" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="msg_yn" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd_1" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sms_yn_1" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="email_yn_1" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="msg_yn_1" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="user_cd_2" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sms_yn_2" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="email_yn_2" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="msg_yn_2" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd_3" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="sms_yn_3" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="email_yn_3" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="msg_yn_3" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="doc_cd" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="apply_date" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="apply_reason" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="apply_err" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="apply_xml" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spCtmJobInfoVerPrc"						parameterMap="spCtmJobInfoVerPrcMap">
+		{ call SP_CTM_JOB_INFO_VER_PRC(
+							?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+		) }
+	</procedure>
+	
+	<parameterMap id="spCtmDocUdtPrcMap" 					class="java.util.Map">
+		<parameter property="r_code" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="flag" 							javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="doc_cd" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_name" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="memname" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="mem_lib" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cmd_line" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="owner" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="from_time" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="to_time" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spCtmDocUdtPrc"							parameterMap="spCtmDocUdtPrcMap">
+		{ call SP_CTM_DOC_UDT_PRC(
+							?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?,?,?
+		) }
+	</procedure>
+	
+	<parameterMap id="spCtmDocUdtCondIPrcMap" 				class="java.util.Map">
+		<parameter property="r_code" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="flag" 							javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="doc_cd" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_name" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="isn_" 							javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="cond_name" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="odate" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="and_or" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spCtmDocUdtCondIPrc"						parameterMap="spCtmDocUdtCondIPrcMap">
+		{ call SP_CTM_DOC_UDT_COND_I_PRC(
+							?,?,?,?,?
+							,?,?,?,?,?
+							,?,?,?
+		) }
+	</procedure>
+	
+	<parameterMap id="spCtmDocUdtSetVarPrcMap" 				class="java.util.Map">
+		<parameter property="r_code" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="flag" 							javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="doc_cd" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_name" 						javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="isn_" 							javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="var_name"	 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="var_value" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spCtmDocUdtSetVarPrc"					parameterMap="spCtmDocUdtSetVarPrcMap">
+		{ call SP_CTM_DOC_UDT_SET_VAR_PRC(
+							?,?,?,?,?
+							,?,?,?,?,?
+							,?,?
+		) }
+	</procedure>
+	
+	<!-- spAgentPrc -->
+	<parameterMap id="spAgentPrcMap" class="java.util.Map">
+		<parameter property="r_code" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag"		 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agent_name" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agent_ip" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agent_port" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agent_os" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="agent_work_gb" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agent_sys_gb" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agent_status" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ag_ver" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ag_pl_ver" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+
+		<parameter property="server_host" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="server_port" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="server_ag_port" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ag_max_thread" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ag_for_thread" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+
+		<parameter property="sysout_maxday" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="log_maxday" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ft_size" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="sysout_err_all" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ag_cur_thread" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ag_size" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" /> 
+		<parameter property="ag_pl_size" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="use_yn"	 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+	</parameterMap>
+	<procedure id="spAgentPrc" parameterMap="spAgentPrcMap">
+		{ call SP_WS_AGENT_PRC( 	
+								?,?,?,?
+								,?,?,?,?,? 
+								,?,?,?,?,?
+								,?,?,?,?,? 
+								,?,?,?,?,?
+								,?,?,?,?,?
+							) 
+		}
+	</procedure>
+	
+	<!-- spAgentPreviewPrc -->
+	<parameterMap id="spAgentPreviewPrcMap" class="java.util.Map">
+		<parameter property="r_code" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag"		 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="host_name" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="os_name" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="os_ver" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="mgr_ip" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+				
+		<parameter property="mgr_port" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_mac" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_ip" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_ips" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_port" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="agt_port_ft" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_size_ft" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_home" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_user_start" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_ver" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="agt_ver_pl" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_thread_max" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_thread_cur" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_thread_for" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_log_period" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="agt_sysout_period" javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_err_all"	 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="owner"	 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="mgr_status" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_status" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="agt_ft_status" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_ver_ft" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="agt_jar_size" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_plugin_jar_size" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agt_ft_jar_size" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="c_cd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spAgentPreviewPrc" parameterMap="spAgentPreviewPrcMap">
+		{ call SP_WS_AGENT_PREVIEW_PRC( ?, ?, ?, ?,
+										?, ?, ?, ?, ?,
+										?, ?, ?, ?, ?,
+										?, ?, ?, ?, ?,
+										?, ?, ?, ?, ?,
+										?, ?, ?, ?, ?,
+										?, ?, ?, ?, ?,
+										?, ?, ?
+										
+									)
+		}
+	</procedure>
+	
+	<!-- spFileTransInfoProc -->
+	<parameterMap class="java.util.Map" id="spFileTransInfoProcMap">
+		<parameter property="r_code" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="send_trans_status" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="recevie_trans_status" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="file_seq" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="file_nm" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="file_size" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="file_sort" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="send_cd" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="send_def_dir" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="send_dir" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="recevie_cd" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="recevie_def_dir" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="recevie_dir" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="svr_file_path" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="agent_file_path" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="recevie_owner" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="file_permission" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="cmd" 					javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	<procedure id="spFileTransInfoProc" parameterMap="spFileTransInfoProcMap">
+		{ call SP_WS_FILE_TRANS_INFO_PROC	(	?, ?, ?, ?, ?,
+												?, ?, ?, ?, ?,
+												?, ?, ?, ?, ?,
+												?, ?, ?, ?, ?,
+												?
+											) 
+		}
+	</procedure>
+	
+	<!-- spDirCommonPrc -->
+	<parameterMap id="spDirCommonPrcMap" class="java.util.Map">
+		<parameter property="r_code" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag" 				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="dir_nm" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="dir_common_cd" 	javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="dir_agent_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="hostname" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="dir_group_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="group_user_dir_cd" javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="group_cd" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="user_cd" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+	</parameterMap>
+	<procedure id="spDirCommonPrc" parameterMap="spDirCommonPrcMap">
+		{ call SP_WS_DIR_COMMON_PRC( ?,?,?,?	,?,?,?,?,?		,?,?,?,?
+		) }
+	</procedure>
+	
+	<!-- spLogPrc -->
+	<parameterMap id="spLogPrcMap" class="java.util.Map">
+		<parameter property="r_code" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="flag"				javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="send_cd"			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_id"			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="send_gubun"		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="message"			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="send_info"			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="send_user_id"		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="send_date"			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="return_status"		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+		<parameter property="ss_user_cd" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="ss_user_ip" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		
+	</parameterMap>
+	<procedure id="spLogPrc" parameterMap="spLogPrcMap">
+		{ call SP_WS_LOG_PRC( 
+								?,?,?,?	
+								,?,?,?,?,?
+								,?,?,?,?,?
+								,?
+							) 
+		}
+	</procedure>
+	
+	<!-- spExDefJobOrderResultPrc -->
+	<parameterMap id="spExDefJobOrderResultPrcMap" class="java.util.Map">
+		<parameter property="r_code" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msgcode" 		javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_msg" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		<parameter property="r_out" 			javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" />
+		
+		<parameter property="order_ymd"			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="job_id"			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="call_date"			javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="return_code"		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+		<parameter property="return_msg"		javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" />
+	</parameterMap>
+	
+	<procedure id="spExDefJobOrderResultPrc" parameterMap="spExDefJobOrderResultPrcMap">
+		{ call SP_WS_EX_ORDER_LOG_PRC
+										(	
+											?, ?, ?, ?, ?, 
+											?, ?, ?, ?
+										) 
+		}
+	</procedure>
+	
+</sqlMap>
+
+

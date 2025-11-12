@@ -1,0 +1,735 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@include file="/jsp/works/common/inc/header.jsp"%>
+
+<%
+	Map<String, Object> paramMap = CommonUtil.collectParameters(request);
+	String c = CommonUtil.isNull(paramMap.get("c"));
+	
+	String aGb[] = null;
+	
+%>
+
+<style>
+
+.clusters rect {
+  fill: #ffffff;
+  stroke: #999;
+  stroke-width: 1.5px;
+}
+
+text {font-family:맑은 고딕;font-size:11px;}
+
+.rect_warn {stroke:#DE4F4F; stroke-width:2px;} 
+.rect_default {stroke:#999; stroke-width:2px;}
+.rect_sel {stroke:#4374D9; stroke-width:3px;}
+
+.edge_default {stroke:#999; stroke-width:1.5px;}
+.edge_dash_default {stroke:#999; stroke-width:1.5px; stroke-dasharray:5,5}
+.marker_default {fill:#999;}
+
+.edge_cond {stroke:#F15F5F; stroke-width:1.9px;}
+.edge_dash_cond {stroke:#F15F5F; stroke-width:1.9px; stroke-dasharray:5,5}
+.marker_cond {fill:#F15F5F;}
+
+.edge_none {stroke:#fff; stroke-width:0px;}
+.marker_none {fill:#fff;}
+
+</style>
+
+<table style='width:100%;height:100%;border:none;'>
+	<tr style='height:10px;'>
+		<td colspan='2' style='vertical-align:top;'>
+			<h4  class="ui-widget-header ui-corner-all"  >
+				<form id="f_s" name="f_s" method="post" onsubmit="return false;">
+					<ul id='ly_searchMenu_01' style='position:absolute;z-index:2999;display:none;'>
+						<li id='searchMenu_01_01' style='width:230px;'>
+							<div style='float:left;padding-top:3px;width:60px;'>그룹/서버</div>
+								<input type='text' id='g_search' style='width:160px;' />
+							<div style='clear:both;' />
+							
+							<div style='text-align:right;padding:5px 2px 2px 0px'>
+								<span id='btn_searchMenu_01'>그래프내 검색</span>
+							</div>
+						</li>
+					</ul>
+					
+					<div id='ly_title' class='title_area' >
+						<%=CommonUtil.getMessage("CATEGORY.GB.16.GB.1602") %>
+					</div>
+				</form>
+			</h4>
+		</td>
+	</tr>
+	<tr>
+		<td colspan='2' class='ui-works-border' style='vertical-align:top;' >
+			<div id='ly_svg_wrap' style='overflow:scroll'>
+				<svg id='ly_svg' >
+					<g transform="translate(20,20)"></g>
+				</svg>
+			</div>
+		</td>
+	</tr>
+	<tr style='height:10px;'>
+		<td style='vertical-align:top;height:0px;'>
+			<h4  class="ui-widget-header ui-corner-all" >
+				<div align='right' class='btn_area' >
+					<div style='padding-top:5px;float:left;'>
+					
+					</div>
+				</div>
+			</h4>
+		</td>
+	</tr>
+		
+</table>
+
+<!-- div style="padding-top:3px;position:absolute;bottom:70px;right:40px;width:145px;height:58px;border:1px solid #000;z-index:1997;background:#ffffff">
+	<%
+	/*
+	String[] aTmp1 = {"작업그룹","서버 (Connected) ","서버 (DisConnected)"};
+	String[] aTmp2 = {"#FFBA85","#1294AB","#FF6C6C"};
+	for(int i=0;i<aTmp1.length;i++){
+		out.println("<div style='padding:0px 3px 3px 3px;float:left;width:10px;' >");
+		out.println("<span style='background:"+aTmp2[i]+";' >&nbsp;&nbsp;</span>");
+		out.println("</div>");
+		out.println("<div style='padding:0px 3px 3px 3px;float:left;width:120px;' >");
+		out.println("<span >"+aTmp1[i]+"</span>");
+		out.println("</div>");
+		out.println("<div style='clear:both;' />");
+	}
+	*/
+	%>
+</div-->
+<div style="padding-top:3px;position:absolute;bottom:70px;right:40px;width:95px;height:38px;border:1px solid #000;z-index:1997;background:#ffffff">
+	<%
+	String[] aTmp1 = {"작업그룹","서버"};
+	String[] aTmp2 = {"#FFBA85","#1294AB"};
+	for(int i=0;i<aTmp1.length;i++){
+		out.println("<div style='padding:0px 3px 3px 3px;float:left;width:10px;' >");
+		out.println("<span style='background:"+aTmp2[i]+";' >&nbsp;&nbsp;</span>");
+		out.println("</div>");
+		out.println("<div style='padding:0px 3px 3px 3px;float:left;width:70px;' >");
+		out.println("<span >"+aTmp1[i]+"</span>");
+		out.println("</div>");
+		out.println("<div style='clear:both;' />");
+	}
+	%>
+</div>
+
+<ul id="ly_ContextMenu_01" style='position:absolute;z-index:2999;display:none;'>
+	<li id='contextMenu_01_01' ><a href="#">그룹 및 서버 연결보기</a></li>
+	
+</ul>
+
+<script>
+
+	var g = null;
+	var render = null;
+	var svg = null;
+	var svg_g = null;
+	$(document).ready(function(){
+		
+		var resizeBody = function(){
+			$('#ly_svg_wrap').width(0);
+			$('#ly_svg_wrap').height(0);
+			setTimeout(function(){
+				$('#ly_svg_wrap').width($('#ly_svg_wrap').parent().width());
+				$('#ly_svg_wrap').height($('#ly_svg_wrap').parent().height());
+				
+				if(svg!=null){
+					var box = svg.node().getBBox();
+					var svg_w = $('#ly_svg_wrap').width();
+					var svg_h = $('#ly_svg_wrap').height();
+					if(svg_w<box.width) svg_w = box.width;
+					if(svg_h<box.height) svg_h = box.height;
+					$('#ly_svg').attr('width',(svg_w+box.x+20)+'px').attr('height',(svg_h+box.y+20)+'px');
+				}
+			}, 350);
+		};
+		$(window).bind('resizestop',resizeBody);
+		resizeBody.call();
+		
+		var icons = null;
+		
+		icons = "<div style='float:right'>";
+		icons += "<a href='#' id='icon_list' title='List' style='height:15px;' ></a>";
+		icons += "</div>";
+		$('#ly_title').append(icons);
+		
+		icons = "<div style='float:right'>";
+		icons += "<a href='#' id='icon_minus' title='축소' style='height:15px;' ></a>";
+		icons += "</div>";
+		$('#ly_title').append(icons);
+		icons = "<div style='float:right'>";
+		icons += "<a href='#' id='icon_plus' title='확대' style='height:15px;' ></a>";
+		icons += "</div>";
+		$('#ly_title').append(icons);
+		$('#icon_plus').button({icons:{primary:'ui-icon-plus'},text:false}).click(function(e){
+			zoom.scale(zoom.scale()*1.05).event(svg);
+		});
+		$('#icon_minus').button({icons:{primary:'ui-icon-minus'},text:false}).click(function(e){
+			zoom.scale(zoom.scale()*0.95).event(svg);
+		});
+		
+		icons = "<div style='float:right'>";
+		icons += "<a href='#' id='icon_searchMenu_01' title='Search' style='height:15px;' ></a>";
+		icons += "</div>";
+		$('#ly_title').append(icons);
+		
+		icons = "<div style='float:right'>";
+		icons += "<a href='#' id='icon_searchMenu_m' title='Load/Reload' style='height:15px;' ></a>";
+		icons += "</div>";
+		$('#ly_title').append(icons);
+		
+		$('#icon_searchMenu_m').button({icons:{primary:'ui-icon-arrowrefresh-1-s'},text:false}).click(function(e){
+			getDefJobGrpCntList();
+		});
+		
+		$('#icon_list').button({icons:{primary:'ui-icon-list'},text:false}).click(function(e){
+			alert('이동');
+		});
+		
+		$('#icon_searchMenu_01').button({icons:{primary:'ui-icon-search'},text:false}).click(function(e){
+			$('#btn_searchMenu_01').button().unbind('click').click(function(){
+				$('#ly_searchMenu_01').hide();
+				
+				searchNode($('#g_search').val());
+			});
+			
+			$( "#ly_searchMenu_01" ).css({ opacity: 0.9 }).menu().unbind('keydown').show().position({my: "left top",at: "center",of: e,collision: "fit" });
+		});
+		
+		$( document ).click(function(e){
+			$('#ly_ContextMenu_01').hide();
+			
+			if(!$(e.target).is('#ly_searchMenu_01 *,#icon_searchMenu_01 *')) $('#ly_searchMenu_01').hide();
+		}).contextmenu(function(e){
+			
+		});
+		
+		g = new dagreD3.graphlib.Graph({compound:true}).setGraph({
+			nodesep: 40
+			,ranksep: 40
+			,rankdir: 'TB'
+			
+			,marginx: 20
+			,marginy: 20
+		}).setDefaultEdgeLabel(function() { return {}; });
+		
+		render = new dagreD3.render();
+		
+		svg = d3.select("#ly_svg");
+		svg_g = svg.select("g");
+		
+		setNodesTagColor(svg);
+		
+		var zoom = d3.behavior.zoom().scaleExtent([.4, 1.6]).on("zoom", function() {
+			//if(d3.event.sourceEvent.shiftKey) return false;
+			
+			var translates = [0,0];
+			translates[0] = d3.event.translate[0];
+			translates[1] = d3.event.translate[1];
+			if(translates[0]<18){
+				$('#ly_svg_wrap').scrollLeft($('#ly_svg_wrap').scrollLeft()+Math.abs(translates[0]));
+				translates[0] = 20;
+			}
+			if(translates[1]<18){
+				$('#ly_svg_wrap').scrollTop($('#ly_svg_wrap').scrollTop()+Math.abs(translates[1]));
+				translates[1] = 20;
+			}
+			
+			svg_g.attr("transform", "translate(" + translates + ")"+"scale(" + d3.event.scale + ")");
+			
+			var box = svg.node().getBBox();
+			var svg_w = $('#ly_svg_wrap').width();
+			var svg_h = $('#ly_svg_wrap').height();
+			if(svg_w<box.width) svg_w = box.width;
+			if(svg_h<box.height) svg_h = box.height;
+			$('#ly_svg').attr('width',(svg_w+box.x+20)+'px').attr('height',(svg_h+box.y+20)+'px');
+			
+		});
+		svg.call(zoom).on("dblclick.zoom",null).on("wheel.zoom",null).on("mousewheel.zoom",null);
+		
+		/*
+		$('#ly_svg_wrap').bind('mousewheel',function(e){
+			if(e.shiftKey){
+				var delta = e.originalEvent.wheelDelta*(-1);
+				$(this).scrollTop($(this).scrollTop()+delta);
+			}
+		});
+		*/
+		
+		setTimeout(function(){
+			getDefJobGrpCntList();
+		},400);
+		
+	});
+	
+	function goSearch(){
+		var f_s = document.f_s;
+		
+		f_s.target = "_self";
+		f_s.action = "<%=sContextPath %>/works.do?c=<%=c %>"; 
+		f_s.submit();
+	}
+	
+	
+	//svg
+	function setNodesTagColor(svg){
+		var defs = svg.append('svg:defs');
+		
+		var node_gb = new Array();
+		node_gb.push({'id':'G','c':'#FFBA85'});
+		node_gb.push({'id':'S','c':'#1294AB'});
+		
+		for(var i=0;i<node_gb.length;i++){
+			defs.append("svg:pattern").attr("id", "tag_"+node_gb[i].id).attr("width", '100%').attr("height", '100%').attr("x", 0).attr("y", 0).attr("patternUnits", "objectBoundingBox")
+		    .append("svg:rect").attr("fill", node_gb[i].c).attr("width", "100%").attr("height", '25').attr("x", 0).attr("y", 0);
+		}
+		
+		defs.append("svg:pattern").attr("id", "tag_E").attr("width", '100%').attr("height", '100%').attr("x", 0).attr("y", 0).attr("patternUnits", "objectBoundingBox")
+	    .append("svg:rect").attr("fill","#FF6C6C").attr("width", "100%").attr("height", '25').attr("x", 0).attr("y", 0);
+	}	
+	
+	
+	
+	/////////////////
+	/*
+	function gRemoveAll(){
+		g.edges().forEach(function(v) {
+			g.removeEdge(v);
+		});
+		g.nodes().forEach(function(v) {
+			g.removeNode(v);
+		});
+	}
+	*/
+	
+	/*
+	linear - piecewise linear segments, as in a polyline.
+	linear-closed - close the linear segments to form a polygon.
+	step - alternate between horizontal and vertical segments, as in a step function.
+	step-before - alternate between vertical and horizontal segments, as in a step function.
+	step-after - alternate between horizontal and vertical segments, as in a step function.
+	basis - a B-spline, with control point duplication on the ends.
+	basis-open - an open B-spline; may not intersect the start or end.
+	basis-closed - a closed B-spline, as in a loop.
+	bundle - equivalent to basis, except the tension parameter is used to straighten the spline.
+	cardinal - a Cardinal spline, with control point duplication on the ends.
+	cardinal-open - an open Cardinal spline; may not intersect the start or end, but will intersect other control points.
+	cardinal-closed - a closed Cardinal spline, as in a loop.
+	monotone - cubic interpolation that preserves monotonicity in y.
+	*/
+	
+
+	function g_hasNode(k){
+		return mNode.containsKey(k);
+	}
+	function g_hasEdge(s,t){
+		return mEdge.containsKey(s+'-'+t);
+	}
+	function g_setParent(k,v){
+		mParent.put(k,v);
+	}
+	function g_setNode(k,o){
+		mNode.put(k,o);
+	}
+	function g_setEdge(s,t,l){
+		mEdge.put( s+'-'+t, { id:s+'-'+t,label: l, lineInterpolate:'linear',s:s,t:t } );
+	}
+	function g_sets(){
+		g.edges().forEach(function(v) {
+			if(!mEdge.containsKey(g.edge(v).id)) g.removeEdge(v);
+		});
+		g.nodes().forEach(function(v) {
+			if(!mNode.containsKey(g.node(v).id)) g.removeNode(v);
+		});
+		
+		var nodes = mNode.keys();
+		for(var i=0;i<nodes.length;i++){
+			g.setNode(nodes[i], mNode.get(nodes[i]));
+		}
+		var parents = mParent.keys();
+		for(var i=0;i<parents.length;i++){
+			g.setParent(parents[i], mParent.get(parents[i]));
+		}
+		var edges = mEdge.keys();
+		for(var i=0;i<edges.length;i++){
+			g.setEdge( mEdge.get(edges[i]).s, mEdge.get(edges[i]).t, mEdge.get(edges[i]) );
+		}
+		
+	}
+	
+	function gRender(){
+		
+		g_sets();
+		
+		$('#ly_svg g').empty();
+		
+		g.nodes().forEach(function(v) {
+			var node = g.node(v);
+			node.rx = node.ry = 5;
+			
+			$('#ly_svg').data(node.id,node);
+		});
+		g.edges().forEach(function(v) {
+			var edge = g.edge(v);
+			
+			$('#ly_svg').data(edge.id,edge);
+		});
+		
+		render(svg_g, g);
+		
+		var box = svg.node().getBBox();
+		var svg_w = $('#ly_svg_wrap').width();
+		var svg_h = $('#ly_svg_wrap').height();
+		if(svg_w<box.width) svg_w = box.width;
+		if(svg_h<box.height) svg_h = box.height;
+		$('#ly_svg').attr('width',(svg_w+box.x+20)+'px').attr('height',(svg_h+box.y+20)+'px');
+		
+		
+		initNodeStyle();
+		initEdgeStyle();
+		initEvt();
+	}
+	
+	function initNodeStyle(){
+		$('g.node').each(function(i){
+			var nodeObj = $(this);
+			var nodeId = nodeObj.attr('id');
+			var node = $('#ly_svg').data(nodeId);
+			
+			nodeObj.find('rect').attr('class','rect_default');
+			nodeObj.find('rect').css({'fill':'url(#tag_'+node.node_gb+')'});
+			
+		});
+		
+	}	
+	function initEdgeStyle(){
+		$('g.edgePath').each(function(){
+			var edgeObj = $(this);
+			var edgeId = edgeObj.attr('id');
+			var edge = $('#ly_svg').data(edgeId);
+			
+			edgeObj.find('path').attr('class','edge_default');
+			edgeObj.find('marker').attr('class','marker_default');
+			
+		});
+		
+	}	
+	
+	function initEvt(){
+		$('g.node').unbind('click').bind("click",function(e){
+			var nodeObj = $(this);
+			var nodeId = nodeObj.attr('id');
+			var node = $('#ly_svg').data(nodeId);
+			
+			initNodeStyle();
+			
+			nodeObj.find('rect').attr('class','rect_sel');
+			
+		});
+		
+		$('g.node').unbind('contextmenu').bind("contextmenu",function(e){
+			e.preventDefault();
+			
+			var nodeObj = $(this);
+			var nodeId = nodeObj.attr('id');
+			var node = $('#ly_svg').data(nodeId);
+			
+			if( nodeObj.find('rect').attr('class')!= 'rect_sel' ) return false;
+			
+			$('#contextMenu_01_01').removeClass('ui-state-disabled').unbind('click').click(function(){
+				initEdgeStyle();
+				viewInCondEdge(node.id);
+				viewOutCondEdge(node.id);
+			});
+			
+			$( "#ly_ContextMenu_01" ).menu().show().position({my: "left top",at: "center",of: e,collision: "fit" });
+		});
+			
+	}
+	
+
+	function searchNode(str){
+		var iChk = 0;
+		$('g.node').each(function(i){
+			var nodeObj = $(this);
+			var nodeId = nodeObj.attr('id');
+			var node = $('#ly_svg').data(nodeId);
+			
+			if(node.title == str){
+				initNodeStyle();
+				nodeObj.find('rect').attr('class','rect_sel');
+				
+				initEdgeStyle();
+				viewInCondEdge(node.id);
+				viewOutCondEdge(node.id);
+				
+				iChk++;
+				return false;
+			}
+		});
+		
+		if(iChk==0) alert("해당 그룹 또는 서버는 그래프에 존재하지 않습니다.");
+	}	
+	
+	function viewInCondEdge(node_id){
+		$('g.edgePath').each(function(i){
+			var edgeObj = $(this);
+			var edgeId = edgeObj.attr('id');
+			var edge = $('#ly_svg').data(edgeId);
+			
+			var node = $('#ly_svg').data(edge.s);
+			
+			if( edgeObj.find('marker').attr('class')!='marker_cond' ){
+				if( edge.t==node_id){
+					edgeObj.find('path').attr('class','edge_cond');
+					edgeObj.find('marker').attr('class','marker_cond');
+					
+					viewInCondEdge(edge.s);
+				}
+			}
+		});
+	}	
+	function viewOutCondEdge(node_id){
+		$('g.edgePath').each(function(i){
+			var edgeObj = $(this);
+			var edgeId = edgeObj.attr('id');
+			var edge = $('#ly_svg').data(edgeId);
+			
+			var node = $('#ly_svg').data(edge.s);
+			
+			if( edgeObj.find('marker').attr('class')!='marker_cond' ){
+				if( edge.s==node_id){
+					edgeObj.find('path').attr('class','edge_cond');
+					edgeObj.find('marker').attr('class','marker_cond');
+					
+					viewOutCondEdge(edge.t);
+				}
+			}
+		});
+	}	
+	
+	var mParent = new Map();
+	var mNode = new Map();
+	var mEdge = new Map();
+	function getDefJobGrpCntList(){
+		try{viewProgBar(true);}catch(e){}
+		
+		var url = '<%=sContextPath %>/common.do?c=cData&itemGb=defJobGrpCntList&s_grp_chk_view=N';
+		
+		mParent.clear();
+		mNode.clear();
+		mEdge.clear();
+		//gRemoveAll();
+		var xhr = new XHRHandler( url, f_s
+				,function(){
+					var xmlDoc = this.req.responseXML;
+					if(xmlDoc==null){
+						try{viewProgBar(false);}catch(e){}
+						//alert('접속에러');
+						return false;
+					}
+					if($(xmlDoc).find('doc').length == 0 && $(xmlDoc).find('error').length > 0){
+						goCommonError('<%=sContextPath %>','_self',$(xmlDoc).find('msg_code').text());
+						return false;
+					}
+					
+					$(xmlDoc).find('doc').each(function(){
+						
+						var items = $(this).find('items');
+						
+						var rowsObj = new Array();
+						if(items.attr('cnt')=='0'){
+						}else{
+							rowsObj = $.parseJSON($(this).find('json').text());
+						}
+						
+						$.each(rowsObj,function(idx,data){
+							var job_grp = rowsObj[idx].job_grp;
+							var job_grp_nm = rowsObj[idx].job_grp_nm;
+							
+							rowsObj[idx].node_gb = 'G';
+							rowsObj[idx].id = 'G'+job_grp;
+							rowsObj[idx].nm = job_grp_nm;
+							rowsObj[idx].cd = job_grp;
+							rowsObj[idx].title = job_grp_nm;
+							rowsObj[idx].width=170;
+							rowsObj[idx].height=105;
+							rowsObj[idx].valign='top';
+							
+							var label = '';
+							label += 'Total 　 　 ' + rowsObj[idx].cnt_total;
+							label += '\n──────────────';
+							label += '\n승인　　　 ' + rowsObj[idx].cnt_approval_y;
+							label += '\n미승인　　 ' + rowsObj[idx].cnt_approval_n;
+							label += '\n──────────────';
+							label += '\n담당자　　 ' + rowsObj[idx].job_grp_user_nm;
+							
+							rowsObj[idx].label = label;
+							
+							g_setNode(rowsObj[idx].id,rowsObj[idx]);	
+							
+						});
+						
+					});
+					
+					getDefJobNodeCntList();
+				}
+		, null );
+		
+		xhr.sendRequest();
+	}
+
+	function getDefJobNodeCntList(){
+		var url = '<%=sContextPath %>/common.do?c=cData&itemGb=defJobNodeCntList&s_grp_chk_view=N';
+		
+		var xhr = new XHRHandler( url, f_s
+				,function(){
+					var xmlDoc = this.req.responseXML;
+					if(xmlDoc==null){
+						try{viewProgBar(false);}catch(e){}
+						//alert('접속에러');
+						return false;
+					}
+					if($(xmlDoc).find('doc').length == 0 && $(xmlDoc).find('error').length > 0){
+						goCommonError('<%=sContextPath %>','_self',$(xmlDoc).find('msg_code').text());
+						return false;
+					}
+					
+					$(xmlDoc).find('doc').each(function(){
+						
+						var items = $(this).find('items');
+						
+						var rowsObj = new Array();
+						if(items.attr('cnt')=='0'){
+						}else{
+							rowsObj = $.parseJSON($(this).find('json').text());
+						}
+						
+						$.each(rowsObj,function(idx,data){
+							var cmd_node = rowsObj[idx].cmd_node;
+							
+							rowsObj[idx].node_gb = 'S';
+							rowsObj[idx].id = 'S'+cmd_node;
+							rowsObj[idx].nm = "";
+							rowsObj[idx].cd = cmd_node;
+							rowsObj[idx].title = cmd_node;
+							rowsObj[idx].width=170;
+							rowsObj[idx].height=105;
+							rowsObj[idx].valign='top';
+							
+							var label = '';
+							label += 'Total 　 　 ' + rowsObj[idx].cnt_total;
+							label += '\n──────────────';
+							label += '\n승인　　　 ' + rowsObj[idx].cnt_approval_y;
+							label += '\n미승인　　 ' + rowsObj[idx].cnt_approval_n;
+							label += '\n──────────────';
+							label += '\n담당자　　 ' + rowsObj[idx].cmd_node_user_nm;
+							rowsObj[idx].label = label;
+							
+							g_setNode(rowsObj[idx].id,rowsObj[idx]);	
+							
+						});
+						
+					});
+					
+					getDefJobGrpNodeLkList();
+				}
+		, null );
+		
+		xhr.sendRequest();
+	}
+	
+	function getDefJobGrpNodeLkList(){
+		var url = '<%=sContextPath %>/common.do?c=cData&itemGb=defJobGrpNodeLkList&s_grp_chk_view=N';
+		
+		var xhr = new XHRHandler( url, f_s
+				,function(){
+					var xmlDoc = this.req.responseXML;
+					if(xmlDoc==null){
+						try{viewProgBar(false);}catch(e){}
+						//alert('접속에러');
+						return false;
+					}
+					if($(xmlDoc).find('doc').length == 0 && $(xmlDoc).find('error').length > 0){
+						goCommonError('<%=sContextPath %>','_self',$(xmlDoc).find('msg_code').text());
+						return false;
+					}
+					
+					$(xmlDoc).find('doc').each(function(){
+						
+						var items = $(this).find('items');
+						
+						var rowsObj = new Array();
+						if(items.attr('cnt')=='0'){
+						}else{
+							rowsObj = $.parseJSON($(this).find('json').text());
+						}
+						
+						$.each(rowsObj,function(idx,data){
+							var job_grp = rowsObj[idx].job_grp;
+							var cmd_node = rowsObj[idx].cmd_node;
+							
+							if(cmd_node!='') g_setEdge('G'+job_grp,'S'+cmd_node,'');
+							
+						});
+						
+					});
+					
+					gRender();
+					
+					try{viewProgBar(false);}catch(e){}
+					
+					//g.nodes().forEach(function(v) {
+					//	var node = g.node(v);
+						
+					//	if(node.node_gb == 'S') getAgentConnTest(node.id,node.cmd_node);
+					//});
+				}
+		, null );
+		
+		xhr.sendRequest();
+	}
+	
+	function getAgentConnTest(node_id, c_cd){
+		var url = '<%=sContextPath %>/common.do?c=cData&itemGb=agentConnTest&c_cd='+c_cd;
+		
+		var xhr = new XHRHandler( url, null
+				,function(){
+					var xmlDoc = this.req.responseXML;
+					if(xmlDoc==null){
+						try{viewProgBar(false);}catch(e){}
+						//alert('접속에러');
+						return false;
+					}
+					if($(xmlDoc).find('doc').length == 0 && $(xmlDoc).find('error').length > 0){
+						goCommonError('<%=sContextPath %>','_self',$(xmlDoc).find('msg_code').text());
+						return false;
+					}
+					$(xmlDoc).find('doc').each(function(){
+						
+						var items = $(this).find('items');
+						
+						items.find('item').each(function(i){
+							var conn_yn = $(this).find('conn_yn').text();
+							
+							if(conn_yn!='Y'){
+								
+								var node = $('#ly_svg').data(node_id);
+								node.node_gb = "E";
+								
+								initNodeStyle();
+							}
+						});
+						
+					});
+						
+				}
+		, null );
+		
+		xhr.sendRequest();
+	}
+</script>
+

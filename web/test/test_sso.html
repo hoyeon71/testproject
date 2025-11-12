@@ -1,0 +1,142 @@
+<HTML>
+<HEAD>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<script>
+var user_id;
+var timer_id;
+var timer_cnt = 0;
+function startLogin() {
+    console.log("startLogin start");
+
+    // 데이터 초기화
+    document.getElementById("user_id").innerHTML = "";
+    document.getElementById("timer_cnt").innerHTML = "";
+    timer_cnt = 0;
+    document.getElementById("server_status").innerHTML = "";
+    clearInterval(timer_id);
+
+    try {
+        // 로그인한 사번 가져오기
+        user_id = MADW_AX.GetLoginToken('');
+    } catch (e) {
+        // 프로그램이 설치되지 않은 경우
+        alert("통합인증 클라이언트 프로그램이 PC 에 설치되지 않았습니다. 프로그램 설치 후 진행해 주십시요.");
+        return;
+    }
+
+    if (user_id == null || user_id == "") {
+        server_status = MADW_AX.GetStatus();
+
+        if (server_status == "RETRY") {
+         // TODO : 불분명한 상황이므로 잠시 후 다시 시도 메시지를 출력합니다.
+         alert("잠시 후 다시 시도해 주시기 바랍니다.");
+         return;
+        }
+        if (server_status == "EMERGENCY") {
+         alert("통합인증 서버에 장애가 발생하였습니다. 비상 로그인 방식으로 전환합니다.");
+         // TODO : 장애 상황이므로 ID/PW 입력을 받아서 자체 로그인을 진행합니다.
+         return;
+        }
+        document.getElementById("server_status").innerHTML = server_status;
+
+     // 로그인이 되지 않은 상태
+        timer_id = setInterval(callAuth, 1000);
+     //alert("통합인증 되지 않은 상태입니다.");
+    } else {
+     // TODO : 조회한 사번을 사용하여 로그인을 진행합니다.
+        alert("이미 통합인증한 사번:" + user_id);
+        document.getElementById("user_id").innerHTML = user_id;
+        return;
+    }
+
+    document.getElementById("server_status").innerHTML = server_status;
+}
+// 통합인증을 기다리는 함수
+function callAuth() {
+    ret_isLogin = MADW_AX.IsLogin();
+    console.log("callAuth cnt:" + timer_cnt);
+    console.log("callAuth isLogin:" + ret_isLogin);
+    //if (MADW_AX.IsLogin()) {
+    if (ret_isLogin == "1") {
+        // 로그인한 사번 가져오기
+        user_id = MADW_AX.GetLoginToken('');
+        server_status = MADW_AX.GetStatus();
+
+     // TODO : 조회한 사번을 사용하여 로그인을 진행합니다.
+        alert("통합인증을 완료한 사번:" + user_id);
+        document.getElementById("user_id").innerHTML = user_id;
+        document.getElementById("server_status").innerHTML = server_status;
+        clearInterval(timer_id);
+    } else if (ret_isLogin == "-1") {
+        // 통합인증을 취소한 상태
+        alert("통합인증을 취소하였습니다");
+        clearInterval(timer_id);
+    } else {
+        if (timer_cnt >= 120) {
+            // 시간 초과
+            clearInterval(timer_id);
+        }
+        timer_cnt++;
+    }
+    document.getElementById("timer_cnt").innerHTML = timer_cnt;
+}
+</script>
+
+<TITLE>통합인증 샘플페이지</TITLE>
+</HEAD>
+<BODY>
+
+<hr>
+
+<br>
+1. GetLoginToken --> <input type="button" name="btn_1" value="GetLoginToken 호출" onClick="javascript: alert(MADW_AX.GetLoginToken(''));">
+<br>
+
+<br>
+2. GetStatus --> <input type="button" name="btn_1" value="GetStatus 호출 결과" onClick="javascript: alert(MADW_AX.GetStatus());">
+<br>
+
+<br>
+3. IsLogin --> <input type="button" name="btn_1" value="IsLogin 호출 결과" onClick="javascript: alert(MADW_AX.IsLogin());">
+<br>
+
+<br>
+4. GetUserID --> <input type="button" name="btn_1" value="GetUserID 호출 결과" onClick="javascript: alert(MADW_AX.GetUserID());">
+<br>
+
+<br>
+<hr>
+
+<br>
+1+2+3+4 통합인증 시작 --> <input type="button" name="btn_1" value="GetLoginToken + GetStatus + IsLogin + GetUserID 호출" onClick="startLogin();">
+<br>
+
+<table>
+    <tr>
+        <td>사번
+        </td>
+        <td><p id="user_id" name="user_id"/>
+        </td>
+    </tr>
+    <tr>
+        <td>서버 상태
+        </td>
+        <td><p id="server_status" name="server_status"/>
+        </td>
+    </tr>
+    <tr>
+        <td>시도 횟수
+        </td>
+        <td><p id="timer_cnt" name="timer_cnt"/>
+        </td>
+    </tr>
+</table>
+
+</BODY>
+
+<script>
+document.write('<OBJECT ID="MADW_AX" WIDTH=0 HEIGHT=0 CLASSID="CLSID:CBEBCCD4-4CC4-4112-8543-823169DE5919"></OBJECT>');
+</script>
+
+</HTML>
+

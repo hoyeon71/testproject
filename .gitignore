@@ -1,0 +1,45 @@
+# Compiled class file
+*.class
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files #
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+*.svn
+
+# Maven 빌드 디렉터리 제외
+target/
+
+# Intellij 관련 파일 제외
+.idea/
+.smarttomcat
+
+# Eclipse 관련 파일 제외
+.classpath
+.project
+.settings/
+.factorypath
+# 기타 불필요한 파일
+*.log
+*.logs
+*.files
+*.DS_Store
+*.class
+
+Thumbs.db
+src/main/webapp/WEB-INF/logs/
+src/main/webapp/WEB-INF/files/deploy/
+
+/src/main/webapp/WEB-INF/classes/
+
+/web/WEB-INF/
